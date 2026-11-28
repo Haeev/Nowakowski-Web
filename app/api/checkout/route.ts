@@ -23,7 +23,24 @@ const backToOrder = (
  * Reçoit le formulaire de /commander (POST HTML classique, sans JavaScript),
  * horodate l'acceptation des CGV côté serveur et redirige vers Stripe.
  */
+/**
+ * Vrai si le formulaire vient d'une page de ce site. Les navigateurs joignent
+ * l'en-tête Origin à tout POST de formulaire : un site tiers ne peut donc pas
+ * faire enregistrer une acceptation des CGV à la place du visiteur.
+ */
+const isSameOrigin = (req: NextRequest): boolean => {
+  const origin = req.headers.get("origin")
+  if (origin === null) return req.headers.get("sec-fetch-site") === "same-origin"
+  try {
+    return new URL(origin).host === req.headers.get("host")
+  } catch {
+    return false
+  }
+}
+
 export async function POST(req: NextRequest): Promise<NextResponse> {
+  if (!isSameOrigin(req)) return backToOrder(req, "ref", null)
+
   let form: FormData
   try {
     form = await req.formData()

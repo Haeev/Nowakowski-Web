@@ -104,6 +104,24 @@ const PolitiqueConfidentialitePage = () => (
                 <li>Contenu du message libre que vous m&apos;adressez.</li>
               </ul>
               <h3 className="font-display text-lg font-semibold text-fg">
+                Lors d&apos;une commande en ligne
+              </h3>
+              <ul className="ml-6 list-disc space-y-2">
+                <li>
+                  Référence de votre maquette, transmise dans le lien de
+                  commande.
+                </li>
+                <li>
+                  Date et heure d&apos;acceptation des conditions générales de
+                  vente, et version acceptée.
+                </li>
+                <li>
+                  Coordonnées de facturation et données de carte, saisies
+                  directement sur la page de paiement Stripe : ce site ne les
+                  reçoit pas.
+                </li>
+              </ul>
+              <h3 className="font-display text-lg font-semibold text-fg">
                 Via la mesure d&apos;audience (Plausible Analytics)
               </h3>
               <p>
@@ -492,7 +510,7 @@ const PolitiqueConfidentialitePage = () => (
 
         <footer className="mt-16 border-t border-border pt-8">
           <p className="text-sm text-fg-subtle">
-            Dernière mise à jour : juin 2026.
+            Dernière mise à jour : décembre 2026.
           </p>
         </footer>
       </div>

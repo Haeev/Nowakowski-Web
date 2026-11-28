@@ -64,7 +64,7 @@ const VALUES: Value[] = [
     icon: Handshake,
     title: "L'honnêteté avant tout",
     description:
-      "Un devis clair, des délais tenus, un prix qui ne bouge pas en cours de route. Si quelque chose ne va pas vous servir, je vous le dis.",
+      "Un prix affiché avant de commencer, des délais tenus, rien qui ne bouge en cours de route. Si quelque chose ne va pas vous servir, je vous le dis.",
   },
   {
     icon: Sparkles,
@@ -201,8 +201,8 @@ const AboutPage = () => (
                         Spécialités
                       </dt>
                       <dd className="mt-1 text-fg">
-                        Sites vitrine, référencement local, hébergement et
-                        maintenance pour artisans et PME
+                        Sites vitrine pour artisans, fiche Google remise au
+                        propre, hébergement et maintenance
                       </dd>
                     </div>
                     <div>

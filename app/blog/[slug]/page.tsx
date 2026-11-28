@@ -1,3 +1,4 @@
+import { isRedirectedBlogSlug } from "@/lib/content/blog-redirects"
 import type { Metadata } from "next"
 import Image from "next/image"
 import Link from "next/link"
@@ -26,7 +27,9 @@ type PageProps = {
 
 export const generateStaticParams = async () => {
   const slugs = await getArticlesSlugs()
-  return slugs.map((slug) => ({ slug }))
+  return slugs
+    .filter((slug) => !isRedirectedBlogSlug(slug))
+    .map((slug) => ({ slug }))
 }
 
 export const generateMetadata = async ({
@@ -210,7 +213,7 @@ const ArticlePage = async ({ params }: PageProps) => {
                   </h2>
                   <p className="mt-3 text-sm leading-relaxed text-fg-muted">
                     Artisans et PME de Forbach, Sarreguemines, Stiring-Wendel
-                    et Saint-Avold : pages locales, devis gratuit sous 24h.
+                    et Saint-Avold : une page par ville, un seul prix affiché.
                   </p>
                   <Link
                     href="/creation-site-internet-moselle-est"

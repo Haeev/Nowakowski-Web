@@ -63,7 +63,7 @@ const Realisations = ({ ville }: RealisationsProps) => {
               <p className="mt-3 leading-relaxed text-fg-muted">
                 {WARDOGS.summary}
               </p>
-              <dl className="mt-6 grid grid-cols-3 gap-3">
+              <dl className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-3">
                 {WARDOGS.stats.map((stat) => (
                   <div
                     key={stat.label}
@@ -72,7 +72,7 @@ const Realisations = ({ ville }: RealisationsProps) => {
                     <dt className="mt-1 text-xs leading-snug text-fg-muted">
                       {stat.label}
                     </dt>
-                    <dd className="font-display text-xl font-bold tracking-tight md:text-2xl">
+                    <dd className="whitespace-nowrap font-display text-xl font-bold tracking-tight md:text-2xl">
                       {stat.value}
                     </dd>
                   </div>

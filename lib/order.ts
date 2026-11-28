@@ -23,6 +23,6 @@ export const ORDER_ERRORS = {
 export type OrderErrorCode = keyof typeof ORDER_ERRORS
 
 export const parseOrderError = (value: unknown): OrderErrorCode | null =>
-  typeof value === "string" && value in ORDER_ERRORS
+  typeof value === "string" && Object.hasOwn(ORDER_ERRORS, value)
     ? (value as OrderErrorCode)
     : null

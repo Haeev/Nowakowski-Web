@@ -7,6 +7,7 @@ import Nav from "@/components/layout/Nav"
 import { Button, WhatsAppButton } from "@/components/ui"
 import { OFFER, OFFER_INCLUSIONS, OFFER_LABELS } from "@/lib/content/offer"
 import { ORDER_ERRORS, parseOrderError, parseOrderRef } from "@/lib/order"
+import { siteConfig } from "@/lib/site-config"
 import { readStripeConfig } from "@/lib/stripe"
 
 export const dynamic = "force-dynamic"
@@ -15,6 +16,7 @@ export const metadata: Metadata = {
   title: "Commander votre site",
   description: `Commande en ligne de l'offre ${OFFER.name} : ${OFFER_LABELS.priceLine}.`,
   robots: { index: false, follow: false },
+  alternates: { canonical: `${siteConfig.productionUrl}/commander` },
 }
 
 type CommanderPageProps = {
@@ -74,7 +76,7 @@ const CommanderPage = async ({ searchParams }: CommanderPageProps) => {
             <dl className="mt-5 divide-y divide-border border-y border-border">
               <div className="flex items-baseline justify-between gap-4 py-3">
                 <dt>Mise en ligne, payée aujourd&apos;hui</dt>
-                <dd className="font-display text-xl font-bold">
+                <dd className="whitespace-nowrap font-display text-xl font-bold">
                   {OFFER.setupPrice}&nbsp;€
                 </dd>
               </div>
@@ -84,7 +86,7 @@ const CommanderPage = async ({ searchParams }: CommanderPageProps) => {
                   {OFFER.firstMonthlyChargeAfterDays}
                   <sup>e</sup> jour
                 </dt>
-                <dd className="font-display text-xl font-bold">
+                <dd className="whitespace-nowrap font-display text-xl font-bold">
                   {OFFER.monthlyPrice}&nbsp;€ / mois
                 </dd>
               </div>

@@ -288,9 +288,9 @@ const AuditResults = ({ url }: AuditResultsProps) => {
                 Vous voulez régler tout ça ? Parlons-en.
               </h2>
               <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-fg-muted">
-                Je transforme ces points en un site rapide, bien référencé et
-                accessible. Décrivez-moi votre projet, je reviens vers vous sous
-                24h.
+                Je reprends ces points dans un site rapide, accessible et propre
+                techniquement. Dites-moi votre métier et votre ville, je
+                prépare votre maquette.
               </p>
               <Link
                 href="/#contact"

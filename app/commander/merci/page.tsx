@@ -4,6 +4,7 @@ import Footer from "@/components/layout/Footer"
 import Nav from "@/components/layout/Nav"
 import { Button, WhatsAppButton } from "@/components/ui"
 import { OFFER } from "@/lib/content/offer"
+import { siteConfig } from "@/lib/site-config"
 import { readStripeConfig, retrieveCheckoutSession } from "@/lib/stripe"
 
 export const dynamic = "force-dynamic"
@@ -11,6 +12,7 @@ export const dynamic = "force-dynamic"
 export const metadata: Metadata = {
   title: "Commande enregistrée",
   robots: { index: false, follow: false },
+  alternates: { canonical: `${siteConfig.productionUrl}/commander/merci` },
 }
 
 type MerciPageProps = {

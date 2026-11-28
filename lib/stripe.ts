@@ -126,17 +126,24 @@ export const retrieveCheckoutSession = async (
 ): Promise<CheckoutSummary | null> => {
   if (!/^cs_[A-Za-z0-9_]{10,200}$/.test(sessionId)) return null
 
-  const response = await fetch(
-    `${STRIPE_API}/checkout/sessions/${encodeURIComponent(sessionId)}`,
-    { headers: stripeHeaders(secretKey), cache: "no-store" },
-  )
-  if (!response.ok) return null
+  // Le client vient peut-être de payer : une panne de Stripe ne doit pas
+  // lui montrer une page d'erreur, d'où le retour null plutôt qu'une exception.
+  try {
+    const response = await fetch(
+      `${STRIPE_API}/checkout/sessions/${encodeURIComponent(sessionId)}`,
+      { headers: stripeHeaders(secretKey), cache: "no-store" },
+    )
+    if (!response.ok) return null
 
-  const data: unknown = await response.json()
-  return {
-    paid:
-      readString(data, "status") === "complete" &&
-      readString(data, "payment_status") === "paid",
-    orderRef: readString(data, "client_reference_id"),
+    const data: unknown = await response.json()
+    return {
+      paid:
+        readString(data, "status") === "complete" &&
+        readString(data, "payment_status") === "paid",
+      orderRef: readString(data, "client_reference_id"),
+    }
+  } catch (error) {
+    console.error("Stripe : relecture de session impossible", error)
+    return null
   }
 }

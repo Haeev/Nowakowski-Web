@@ -33,7 +33,7 @@ const Tarifs = ({ cityLabel }: TarifsProps) => (
               {OFFER.name}
             </span>
             <p className="mt-6 flex flex-wrap items-baseline gap-x-3 gap-y-1">
-              <span className="font-display text-6xl font-extrabold tracking-tight">
+              <span className="font-display text-5xl font-extrabold tracking-tight sm:text-6xl">
                 {OFFER.setupPrice}&nbsp;€
               </span>
               <span className="text-base font-medium text-fg-muted">

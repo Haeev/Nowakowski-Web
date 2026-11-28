@@ -15,8 +15,8 @@ export const WARDOGS = {
   summary:
     "Un site communautaire que j'ai construit et que je fais tourner : paiements en ligne, espace d'administration et robots Discord.",
   stats: [
-    { value: "42 000", label: "affichages dans Google" },
-    { value: "1 579", label: "clics depuis Google" },
+    { value: "42\u00a0000", label: "affichages dans Google" },
+    { value: "1\u00a0579", label: "clics depuis Google" },
     { value: "6,4", label: "position moyenne" },
   ],
 } as const

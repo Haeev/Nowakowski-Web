@@ -6,7 +6,7 @@ const GOOGLE_ANSWER =
   "Je ne promets aucune position sur Google : personne ne peut la garantir honnêtement. Ce que je livre se vérifie : un site rapide, lisible sur téléphone, avec des titres et des informations propres, et une fiche Google remise au propre. Vous pouvez mesurer la vitesse et l'accessibilité vous-même avec l'audit gratuit de ce site."
 const EDIT_ANSWER =
   "Pas besoin. Vous m'envoyez vos modifications par message, je les mets en ligne. C'est compris dans l'abonnement, sans interface à apprendre."
-const HOSTING_ANSWER = `Oui. L'abonnement à ${OFFER_LABELS.monthly} comprend l'hébergement en Europe, la maintenance et le nom de domaine, enregistré à votre nom. Il ne comprend pas d'adresse e-mail : vous gardez la vôtre.`
+const HOSTING_ANSWER = `L'abonnement à ${OFFER_LABELS.monthly} comprend l'hébergement en Europe, la maintenance et le nom de domaine, enregistré à votre nom. Il ne comprend pas d'adresse e-mail : vous gardez la vôtre.`
 const PROCESS_ANSWER = `Je prépare la maquette de votre site à partir de ce que votre entreprise affiche publiquement. Vous la regardez. Si elle vous convient, vous commandez et payez en ligne, et le site est en ligne sous ${OFFER.goLiveDays} jours. Ensuite, chaque modification se fait par simple message.`
 const DESCRIPTION_SUFFIX = `Maquette prête avant l'achat. ${OFFER_LABELS.priceLine}.`
 
@@ -76,8 +76,8 @@ export const LOCAL_PAGES: LocalPage[] = [
       heading: "Pourquoi un site web pour votre activité à Forbach ?",
       paragraphs: [
         "Forbach concentre un tissu dense d'artisans du bâtiment, d'électriciens, de plombiers et de commerces de proximité. Quand un habitant cherche un professionnel, il tape souvent « électricien Forbach » ou « plombier près de moi » sur son téléphone. Sans site, vous n'apparaissez tout simplement pas dans ces recherches.",
-        "La concurrence locale est réelle, mais beaucoup d'entreprises n'ont toujours pas de présence en ligne digne de ce nom. Un site vitrine clair, rapide et bien référencé vous place devant celles qui comptent encore uniquement sur le bouche-à-oreille ou une page Facebook inactive.",
-        "Je conçois des sites adaptés aux artisans et PME de Forbach : pages services lisibles, formulaire de contact, affichage mobile impeccable et référencement local pensé dès la conception. Vous gardez un interlocuteur unique, basé à quelques minutes de chez vous.",
+        "La concurrence locale est réelle, mais beaucoup d'entreprises n'ont toujours pas de présence en ligne digne de ce nom. Un site vitrine clair, rapide et lisible sur téléphone donne à vos clients de quoi vous trouver et vous joindre, là où beaucoup n'ont encore que le bouche-à-oreille ou une page Facebook inactive.",
+        "Je conçois des sites adaptés aux artisans et PME de Forbach : pages services lisibles, formulaire de contact, affichage mobile impeccable, titres et informations propres, fiche Google remise au propre. Vous gardez un interlocuteur unique, basé à quelques minutes de chez vous.",
       ],
     },
     sectors: {
@@ -198,7 +198,7 @@ export const LOCAL_PAGES: LocalPage[] = [
       },
       {
         question: "Proposez-vous l'hébergement et le nom de domaine ?",
-        answer: HOSTING_ANSWER,
+        answer: `Oui. ${HOSTING_ANSWER}`,
       },
       {
         question: "Mon site sera-t-il adapté aux mobiles ?",
@@ -240,7 +240,7 @@ export const LOCAL_PAGES: LocalPage[] = [
       paragraphs: [
         "Stiring-Wendel, aux portes de Forbach, abrite de nombreuses PME, artisans et commerces qui font vivre le quotidien du bassin frontalier. Quand vous cherchez un prestataire web, avoir quelqu'un à deux pas de chez vous change la donne : réactivité, compréhension du contexte local, possibilité de se voir en personne.",
         "C'est ici que je suis installé. Je ne suis pas une agence parisienne déconnectée du terrain mosellan. Je travaille en direct avec chaque client, du premier appel à la mise en ligne, sans chef de projet ni sous-traitance.",
-        "Un site vitrine bien construit vous permet d'être visible quand un habitant de Stiring-Wendel ou des communes voisines cherche un professionnel sur Google. C'est un investissement concret, pas une dépense abstraite.",
+        "Un site vitrine bien construit donne à un habitant de Stiring-Wendel ou des communes voisines de quoi vous connaître et vous joindre en quelques secondes : ce que vous faites, où, et comment vous appeler.",
       ],
     },
     sectors: {
@@ -282,7 +282,7 @@ export const LOCAL_PAGES: LocalPage[] = [
       },
       {
         question: "Puis-je vous confier la maintenance de mon site ?",
-        answer: HOSTING_ANSWER,
+        answer: `Oui. ${HOSTING_ANSWER}`,
       },
     ],
     blogLinks: [
@@ -377,7 +377,7 @@ export const LOCAL_PAGES: LocalPage[] = [
     pillarSlug: PILLAR_SLUG,
     realisationVille: "Metz",
     seo: {
-      title: "Création de site internet à Metz : agence web pour artisans",
+      title: "Création de site internet à Metz : sites web pour artisans",
       description: `Sites web pour artisans à Metz. ${DESCRIPTION_SUFFIX}`,
     },
     hero: {
@@ -390,8 +390,8 @@ export const LOCAL_PAGES: LocalPage[] = [
       heading: "Pourquoi un site web pour votre activité à Metz ?",
       paragraphs: [
         "Metz concentre un bassin économique dense : artisans du bâtiment, professions libérales, commerces et entreprises de services. Quand un habitant cherche un professionnel, il tape « plombier Metz » ou « électricien Metz » sur son téléphone. Sans site, vous n'apparaissez pas dans ces recherches.",
-        "La concurrence en ligne est réelle à Metz, mais beaucoup d'entreprises locales n'ont toujours pas de vitrine web à la hauteur de leur savoir-faire. Un site clair, rapide et optimisé pour le référencement local vous place devant celles qui comptent uniquement sur le bouche-à-oreille.",
-        "Je conçois des sites sur mesure pour les artisans et PME de Metz et de la métropole : pages services lisibles, formulaire de contact, affichage mobile impeccable. Un interlocuteur unique, basé en Moselle-Est, à une courte distance de Metz.",
+        "La concurrence en ligne est réelle à Metz, mais beaucoup d'entreprises locales n'ont toujours pas de vitrine web à la hauteur de leur savoir-faire. Un site clair, rapide et lisible sur téléphone montre votre travail à ceux qui vous cherchent, là où d'autres n'ont que le bouche-à-oreille.",
+        "Je conçois des sites vitrines pour les artisans et PME de Metz et de la métropole : pages services lisibles, formulaire de contact, affichage mobile impeccable. Un interlocuteur unique, basé en Moselle-Est, à une courte distance de Metz.",
       ],
     },
     sectors: {
@@ -456,7 +456,7 @@ export const LOCAL_PAGES: LocalPage[] = [
     relatedCities: [...CITY_SLUGS],
     seo: {
       title: "Création de site internet en Moselle-Est",
-      description: `Artisans de Forbach : je prépare la maquette de votre site avant que vous commandiez. ${DESCRIPTION_SUFFIX}`,
+      description: `Sites web pour artisans de Moselle-Est : Forbach, Sarreguemines, Stiring-Wendel, Saint-Avold. ${DESCRIPTION_SUFFIX}`,
     },
     hero: {
       h1: "Création de sites internet en Moselle-Est",
@@ -468,12 +468,12 @@ export const LOCAL_PAGES: LocalPage[] = [
       heading: "Un partenaire web pour tout le bassin de Moselle-Est",
       paragraphs: [
         "La Moselle-Est, de Forbach à Saint-Avold, regroupe des milliers d'artisans, de commerçants et de PME qui font tourner l'économie locale. Pourtant, une part significative de ces entreprises n'a toujours pas de site internet adapté à la recherche locale sur Google.",
-        "Nowakowski Web est une agence web indépendante, basée à Stiring-Wendel, spécialisée dans la création de sites vitrines pour les artisans et petites entreprises. Pas de plateforme impersonnelle, pas de sous-traitance : vous travaillez directement avec le créateur du site, du brief à la mise en ligne.",
-        "Que vous soyez électricien à Forbach, commerçant à Sarreguemines, artisan à Stiring-Wendel, restaurateur à Saint-Avold ou PME à Metz, je conçois un site sur mesure, rapide, lisible sur téléphone et visible en maquette avant la commande.",
+        "Nowakowski Web, c'est un indépendant basé à Stiring-Wendel, spécialisé dans la création de sites vitrines pour les artisans et petites entreprises. Pas de plateforme impersonnelle, pas de sous-traitance : vous travaillez directement avec le créateur du site, du brief à la mise en ligne.",
+        "Que vous soyez électricien à Forbach, commerçant à Sarreguemines, artisan à Stiring-Wendel, restaurateur à Saint-Avold ou PME à Metz, je conçois un site rapide, lisible sur téléphone et visible en maquette avant la commande.",
       ],
     },
     sectors: {
-      heading: "Qui je accompagne en Moselle-Est",
+      heading: "Qui j'accompagne en Moselle-Est",
       items: [
         "Artisans du bâtiment et du second œuvre",
         "Électriciens, plombiers et chauffagistes",
@@ -506,7 +506,7 @@ export const LOCAL_PAGES: LocalPage[] = [
         answer: PRICE_ANSWER,
       },
       {
-        question: "Pourquoi choisir une agence locale plutôt qu'une plateforme en ligne ?",
+        question: "Pourquoi choisir un indépendant local plutôt qu'une plateforme en ligne ?",
         answer:
           "Avec une plateforme, vous êtes un numéro. Avec moi, vous avez un interlocuteur unique qui connaît le contexte mosellan, parle votre langue et répond en personne. Pas de chatbot, pas de ticket support.",
       },

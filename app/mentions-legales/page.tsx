@@ -298,7 +298,7 @@ const MentionsLegalesPage = () => (
 
         <footer className="mt-16 border-t border-border pt-8">
           <p className="text-sm text-fg-subtle">
-            Dernière mise à jour : juin 2026.
+            Dernière mise à jour : décembre 2026.
           </p>
         </footer>
       </div>
