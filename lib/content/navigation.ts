@@ -13,9 +13,9 @@ export type NavLink = {
 }
 
 export const NAV_LINKS: NavLink[] = [
-  { label: "Services", href: "/#services", id: "services" },
-  { label: "Tarifs", href: "/#tarifs", id: "tarifs" },
-  { label: "Réalisations", href: "/#realisations", id: "realisations" },
+  { label: "Comment ça marche", href: "/#processus", id: "processus" },
+  { label: "L'offre", href: "/#tarifs", id: "tarifs" },
+  { label: "Preuves", href: "/#realisations", id: "realisations" },
   { label: "À propos", href: "/about", id: "about", external: true },
   { label: "Contact", href: "/#contact", id: "contact" },
   { label: "Blog", href: "/blog", id: "blog", external: true },
@@ -27,9 +27,9 @@ export type FooterLink = {
 }
 
 export const FOOTER_PRIMARY_LINKS: FooterLink[] = [
-  { label: "Services", href: "/#services" },
-  { label: "Tarifs", href: "/#tarifs" },
-  { label: "Réalisations", href: "/#realisations" },
+  { label: "Comment ça marche", href: "/#processus" },
+  { label: "L'offre", href: "/#tarifs" },
+  { label: "Réalisations", href: "/realisations" },
   { label: "Audit gratuit", href: "/audit-gratuit" },
   { label: "Blog", href: "/blog" },
   { label: "À propos", href: "/about" },

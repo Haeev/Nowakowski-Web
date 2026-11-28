@@ -1,14 +1,16 @@
 import type { Metadata } from "next"
 import Link from "next/link"
+import type { ReactNode } from "react"
 
 import Nav from "@/components/layout/Nav"
 import Footer from "@/components/layout/Footer"
 import ObfuscatedEmail from "@/components/ui/ObfuscatedEmail"
+import { OFFER, OFFER_INCLUSIONS } from "@/lib/content/offer"
 
 export const metadata: Metadata = {
   title: "Conditions Générales de Vente",
   description:
-    "Conditions Générales de Vente de Nowakowski Web : prestations, prix, délais, paiement, responsabilité et droit applicable.",
+    "Conditions Générales de Vente de Nowakowski Web : offre Site prêt, prix, engagement, paiement en ligne, nom de domaine, résiliation et droit applicable.",
   robots: {
     index: false,
     follow: true,
@@ -17,6 +19,367 @@ export const metadata: Metadata = {
     canonical: "https://nowakowski-web.fr/cgv",
   },
 }
+
+const linkClasses =
+  "text-fg underline decoration-fg-subtle underline-offset-4 transition-colors hover:text-brand hover:decoration-brand"
+
+const Strong = ({ children }: { children: ReactNode }) => (
+  <span className="font-semibold text-fg">{children}</span>
+)
+
+type CgvSection = {
+  title: string
+  content: ReactNode
+}
+
+const SECTIONS: CgvSection[] = [
+  {
+    title: "Objet et champ d'application",
+    content: (
+      <>
+        <p>
+          Les présentes CGV définissent les conditions dans lesquelles le
+          Prestataire fournit au Client l&apos;offre « {OFFER.name} » :
+          création, mise en ligne, hébergement et maintenance d&apos;un site
+          vitrine. Toute commande implique l&apos;acceptation sans réserve des
+          présentes conditions, dans leur version {OFFER.termsVersion}.
+        </p>
+        <p>
+          L&apos;offre est réservée aux professionnels, qui commandent pour les
+          besoins de leur activité.
+        </p>
+        <p>
+          Les contrats conclus avant l&apos;entrée en vigueur de la présente
+          version restent régis par les conditions acceptées à leur signature.
+        </p>
+      </>
+    ),
+  },
+  {
+    title: `Contenu de l'offre « ${OFFER.name} »`,
+    content: (
+      <>
+        <p>L&apos;offre comprend :</p>
+        <ul className="ml-6 list-disc space-y-2">
+          {OFFER_INCLUSIONS.map((inclusion) => (
+            <li key={inclusion.title}>{inclusion.title}</li>
+          ))}
+        </ul>
+        <p>
+          L&apos;offre ne comprend pas : l&apos;hébergement d&apos;adresses
+          e-mail, la vente en ligne, la prise de rendez-vous, la rédaction
+          régulière d&apos;articles, ni aucun développement sur mesure. Ces
+          prestations peuvent faire l&apos;objet d&apos;un devis séparé.
+        </p>
+      </>
+    ),
+  },
+  {
+    title: "Maquette préalable",
+    content: (
+      <>
+        <p>
+          Avant toute commande, le Prestataire peut préparer une maquette du
+          site à partir des informations que l&apos;entreprise du Client rend
+          publiques (nom, activité, commune). La maquette n&apos;utilise ni le
+          logo ni les photographies du Client sans son accord.
+        </p>
+        <p>
+          La consultation de la maquette est gratuite et n&apos;engage à rien.
+        </p>
+      </>
+    ),
+  },
+  {
+    title: "Commande",
+    content: (
+      <>
+        <p>
+          La commande se passe en ligne, depuis la page de commande accessible
+          par la maquette. Le Client y consulte le récapitulatif de l&apos;offre
+          et son prix, accepte les présentes CGV en cochant la case prévue à
+          cet effet, puis procède au paiement.
+        </p>
+        <p>
+          La date et l&apos;heure de l&apos;acceptation des CGV, ainsi que leur
+          version, sont enregistrées avec la commande. La commande est ferme
+          et définitive à la validation du paiement.
+        </p>
+        <p>
+          La vente se fait entièrement en ligne. Aucun appel téléphonique ni
+          rendez-vous n&apos;est nécessaire : tous les échanges entre le Client
+          et le Prestataire se font par écrit (e-mail, formulaire du site ou
+          messagerie WhatsApp).
+        </p>
+      </>
+    ),
+  },
+  {
+    title: "Prix et paiement",
+    content: (
+      <>
+        <p>
+          Le prix de l&apos;offre est de{" "}
+          <Strong>{OFFER.setupPrice} € pour la mise en ligne</Strong>, payés une
+          fois à la commande, puis de{" "}
+          <Strong>{OFFER.monthlyPrice} € par mois</Strong>, la première
+          mensualité étant prélevée {OFFER.firstMonthlyChargeAfterDays} jours
+          après la commande.
+        </p>
+        <p>
+          Les prix sont indiqués en euros.{" "}
+          <Strong>TVA non applicable, art. 293 B du CGI</Strong> : le
+          Prestataire exerce en tant qu&apos;entrepreneur individuel (EI)
+          bénéficiant de la franchise en base de TVA. Le statut complet figure
+          dans les{" "}
+          <Link href="/mentions-legales" className={linkClasses}>
+            mentions légales
+          </Link>
+          .
+        </p>
+        <p>
+          Le paiement s&apos;effectue par carte bancaire, par
+          l&apos;intermédiaire du prestataire de paiement Stripe. Le
+          Prestataire n&apos;a jamais accès au numéro de carte du Client.
+        </p>
+        <p>
+          Tout retard de paiement entraîne l&apos;application de pénalités de
+          retard au taux légal en vigueur, ainsi qu&apos;une indemnité
+          forfaitaire pour frais de recouvrement de 40 €, conformément à
+          l&apos;article L441-10 du Code de commerce.
+        </p>
+      </>
+    ),
+  },
+  {
+    title: "Durée et engagement",
+    content: (
+      <>
+        <p>
+          L&apos;abonnement est conclu pour une durée initiale de{" "}
+          <Strong>{OFFER.commitmentMonths} mois</Strong> à compter de la
+          commande. Il se poursuit ensuite de mois en mois, sans nouvel
+          engagement de durée.
+        </p>
+        <p>
+          Passé la durée initiale, le Client peut résilier à tout moment, sans
+          frais, par simple message écrit (e-mail ou WhatsApp). La résiliation
+          prend effet à la fin du mois déjà payé.
+        </p>
+      </>
+    ),
+  },
+  {
+    title: "Mise en ligne",
+    content: (
+      <>
+        <p>
+          Le site est mis en ligne dans un délai de {OFFER.goLiveDays} jours à
+          compter de la commande. Ce délai suppose que le Client ait transmis
+          les informations nécessaires à l&apos;enregistrement du nom de
+          domaine.
+        </p>
+        <p>
+          Les textes et photographies du Client sont intégrés au fur et à
+          mesure de leur transmission. Un retard imputable au Client prolonge
+          d&apos;autant le délai.
+        </p>
+      </>
+    ),
+  },
+  {
+    title: "Nom de domaine",
+    content: (
+      <p>
+        Le nom de domaine est enregistré au nom du Client, qui en est le seul
+        titulaire. Son coût d&apos;enregistrement et de renouvellement est
+        compris dans l&apos;abonnement tant que celui-ci est en cours. À la fin
+        de l&apos;abonnement, le Client conserve son nom de domaine et en
+        assume le renouvellement.
+      </p>
+    ),
+  },
+  {
+    title: "Modifications et maintenance",
+    content: (
+      <>
+        <p>
+          Pendant l&apos;abonnement, le Client demande ses modifications de
+          contenu (textes, horaires, tarifs, photographies, prestations) par
+          simple message écrit (e-mail, formulaire du site ou WhatsApp). Le
+          Prestataire les met en ligne dans un délai raisonnable, en règle
+          générale sous 48 heures ouvrées.
+        </p>
+        <p>
+          La maintenance comprend l&apos;hébergement, les sauvegardes, les
+          mises à jour de sécurité et les correctifs techniques. L&apos;ajout
+          de pages, de fonctions nouvelles ou une refonte graphique font
+          l&apos;objet d&apos;un devis.
+        </p>
+      </>
+    ),
+  },
+  {
+    title: "Référencement et résultats",
+    content: (
+      <p>
+        Le Prestataire est tenu à une obligation de moyens. Il livre un site
+        techniquement soigné et remet au propre la fiche d&apos;établissement
+        Google du Client, qui reste sur le compte du Client. Il ne garantit ni
+        une position dans les moteurs de recherche, ni un volume de visites,
+        ni un chiffre d&apos;affaires.
+      </p>
+    ),
+  },
+  {
+    title: "Obligations du Client",
+    content: (
+      <>
+        <p>
+          Après la commande, le Client transmet par écrit : les informations
+          nécessaires à l&apos;enregistrement du nom de domaine (identité et
+          adresse de l&apos;entreprise), ses textes et photographies s&apos;il
+          souhaite remplacer ceux de la maquette, son logo s&apos;il en a un,
+          et un accès à sa fiche d&apos;établissement Google pour sa remise au
+          propre. Il fournit des informations exactes, dans des délais
+          raisonnables.
+        </p>
+        <p>
+          Le Client garantit qu&apos;il dispose des droits d&apos;exploitation
+          sur les éléments transmis (textes, photographies, logo) et qu&apos;ils
+          ne portent pas atteinte aux droits de tiers. Il est seul responsable
+          du contenu publié sur son site.
+        </p>
+      </>
+    ),
+  },
+  {
+    title: "Propriété et export du site",
+    content: (
+      <>
+        <p>
+          Pendant l&apos;abonnement, le Client dispose d&apos;un droit
+          d&apos;usage exclusif sur son site. Les contenus qu&apos;il a fournis
+          restent sa propriété.
+        </p>
+        <p>
+          À la fin de l&apos;abonnement, quelle qu&apos;en soit la cause, le
+          Prestataire transmet au Client, sous 30 jours et sans frais,
+          l&apos;ensemble des fichiers du site, que le Client peut héberger
+          ailleurs. Les bibliothèques, polices et icônes tierces restent
+          soumises à leurs licences respectives.
+        </p>
+      </>
+    ),
+  },
+  {
+    title: "Suspension et résiliation pour manquement",
+    content: (
+      <p>
+        En cas d&apos;impayé ou de manquement grave de l&apos;une des parties,
+        l&apos;autre peut résilier le contrat après une mise en demeure restée
+        sans effet pendant trente (30) jours. En cas d&apos;impayé, le
+        Prestataire peut suspendre le site passé ce délai. Les fichiers du
+        site et le nom de domaine restent acquis au Client.
+      </p>
+    ),
+  },
+  {
+    title: "Rétractation",
+    content: (
+      <p>
+        Le Client commande en qualité de professionnel, à distance et pour les
+        besoins de son activité. Le droit de rétractation que le Code de la
+        consommation réserve aux consommateurs ne s&apos;applique pas à la
+        commande, sous réserve des cas prévus à l&apos;article L221-3 du même
+        code.
+      </p>
+    ),
+  },
+  {
+    title: "Responsabilité",
+    content: (
+      <>
+        <p>
+          La responsabilité du Prestataire ne saurait être engagée en cas de
+          force majeure, de défaillance des réseaux, d&apos;interruption du
+          service d&apos;un hébergeur ou d&apos;un prestataire tiers, ou de
+          mauvaise utilisation du site par le Client.
+        </p>
+        <p>
+          En tout état de cause, elle est plafonnée au montant effectivement
+          perçu au titre du contrat au cours des douze (12) derniers mois.
+        </p>
+      </>
+    ),
+  },
+  {
+    title: "Données personnelles",
+    content: (
+      <p>
+        Le traitement des données personnelles est décrit dans la{" "}
+        <Link href="/politique-confidentialite" className={linkClasses}>
+          politique de confidentialité
+        </Link>
+        .
+      </p>
+    ),
+  },
+  {
+    title: "Médiation de la consommation",
+    content: (
+      <>
+        <p>
+          Si un Client a contracté en qualité de consommateur, il peut recourir
+          gratuitement à un médiateur de la consommation en cas de litige non
+          résolu à l&apos;amiable, conformément aux articles L611-1 et suivants
+          du Code de la consommation. Le Prestataire a désigné :
+        </p>
+        <p>
+          <Strong>
+            CM2C, Centre de Médiation de la Consommation de Conciliateurs de
+            Justice
+          </Strong>
+          <br />
+          14 rue Saint-Jean, 75017 Paris
+          <br />
+          <a
+            href="https://www.cm2c.net"
+            target="_blank"
+            rel="noreferrer noopener"
+            className={linkClasses}
+          >
+            www.cm2c.net
+          </a>
+        </p>
+      </>
+    ),
+  },
+  {
+    title: "Litiges et droit applicable",
+    content: (
+      <p>
+        Les présentes CGV sont régies par le droit français. En cas de litige,
+        et après tentative de résolution amiable, le tribunal compétent est
+        celui du ressort du siège du Prestataire pour les Clients
+        professionnels.
+      </p>
+    ),
+  },
+  {
+    title: "Contact",
+    content: (
+      <p>
+        Pour toute question relative aux présentes CGV, par écrit :{" "}
+        <ObfuscatedEmail
+          className="text-fg transition-colors hover:text-brand"
+          label="loïc[at]nowakowski-web.fr"
+        />
+        .
+      </p>
+    ),
+  },
+]
 
 const CgvPage = () => (
   <>
@@ -34,435 +397,25 @@ const CgvPage = () => (
             Les présentes Conditions Générales de Vente (CGV) régissent les
             relations contractuelles entre Loïc Nowakowski, exerçant sous
             l&apos;enseigne « Nowakowski Web » (ci-après « le Prestataire »),
-            et toute personne physique ou morale faisant appel à ses
-            services (ci-après « le Client »).
+            et tout professionnel qui commande ses services (ci-après « le
+            Client »).
+          </p>
+          <p className="mt-3 text-sm text-fg-subtle">
+            Version {OFFER.termsVersion}, mise à jour en{" "}
+            {OFFER.termsUpdatedLabel}.
           </p>
         </header>
 
         <article className="space-y-10 text-base leading-relaxed text-fg-muted">
-          <section>
-            <h2 className="font-display text-2xl font-bold tracking-tight text-fg md:text-3xl">
-              1. Objet
-            </h2>
-            <p className="mt-4">
-              Les présentes CGV ont pour objet de définir les conditions
-              dans lesquelles le Prestataire fournit au Client des
-              prestations de création, hébergement et maintenance de sites
-              web. Toute commande passée auprès du Prestataire implique
-              l&apos;adhésion sans réserve du Client aux présentes
-              conditions.
-            </p>
-          </section>
-
-          <section>
-            <h2 className="font-display text-2xl font-bold tracking-tight text-fg md:text-3xl">
-              2. Prestations proposées
-            </h2>
-            <div className="mt-4 space-y-4">
-              <p>
-                Le Prestataire propose les prestations suivantes :
-              </p>
-              <ul className="ml-6 list-disc space-y-2">
-                <li>
-                  <span className="font-semibold text-fg">
-                    Création de site vitrine
-                  </span>
-                  {" "}: à partir de 1 000€, livraison sous 2 semaines en
-                  moyenne pour un site vitrine standard. Le tarif peut
-                  varier à la hausse selon la complexité du projet et le
-                  degré de personnalisation demandé.
-                </li>
-                <li>
-                  <span className="font-semibold text-fg">
-                    Formule Présence
-                  </span>
-                  {" "}: abonnement mensuel de 29€ comprenant
-                  l&apos;hébergement, le nom de domaine, les sauvegardes,
-                  les mises à jour techniques et de sécurité, ainsi que
-                  2 adresses email professionnelles @votredomaine.fr.
-                </li>
-                <li>
-                  <span className="font-semibold text-fg">
-                    Formule Visibilité
-                  </span>
-                  {" "}: abonnement mensuel de 69€ comprenant
-                  l&apos;intégralité de la formule Présence, 1 article SEO
-                  rédigé et publié chaque mois, le suivi du référencement
-                  local, ainsi que 3 adresses email professionnelles
-                  @votredomaine.fr.
-                </li>
-                <li>
-                  <span className="font-semibold text-fg">
-                    Formule Croissance
-                  </span>
-                  {" "}: abonnement mensuel de 179€ comprenant
-                  l&apos;intégralité de la formule Visibilité, 4 articles
-                  SEO par mois, la gestion des modifications de contenu et
-                  la publication d&apos;articles via WhatsApp à partir des
-                  informations transmises par le Client, une remise de 33%
-                  sur l&apos;ensemble des services à la carte, ainsi que
-                  5 adresses email professionnelles @votredomaine.fr.
-                </li>
-              </ul>
-              <p>
-                Le contenu précis de chaque prestation est défini au cas
-                par cas dans le devis remis au Client avant signature.
-              </p>
-            </div>
-          </section>
-
-          <section>
-            <h2 className="font-display text-2xl font-bold tracking-tight text-fg md:text-3xl">
-              3. Devis et commande
-            </h2>
-            <div className="mt-4 space-y-4">
-              <p>
-                Toute prestation fait l&apos;objet d&apos;un devis détaillé
-                et gratuit, remis au Client. Le devis précise la nature des
-                prestations, leur prix, les délais et les modalités de
-                paiement.
-              </p>
-              <p>
-              Le devis est valable trente (30) jours à compter de sa date
-              d&apos;émission. La commande est considérée comme ferme et
-              définitive à réception du devis signé par le Client.
-              </p>
-            </div>
-          </section>
-
-          <section>
-            <h2 className="font-display text-2xl font-bold tracking-tight text-fg md:text-3xl">
-              4. Prix et modalités de paiement
-            </h2>
-            <div className="mt-4 space-y-4">
-              <p>
-                Les prix sont indiqués en euros.{" "}
-                <span className="font-semibold text-fg">
-                  TVA non applicable, art. 293 B du CGI
-                </span>{" "}
-                — le Prestataire exerce en tant qu&apos;entrepreneur
-                individuel (EI) bénéficiant de la franchise en base de TVA.
-                Le statut fiscal complet est précisé dans les{" "}
-                <Link
-                  href="/mentions-legales"
-                  className="text-fg underline decoration-fg-subtle underline-offset-4 transition-colors hover:text-brand hover:decoration-brand"
-                >
-                  mentions légales
-                </Link>
-                .
-              </p>
-              <p>
-                <span className="font-semibold text-fg">
-                  Création de site vitrine
-                </span>
-                {" "}: le règlement de la totalité du montant est dû à la
-                livraison du site, préalablement à sa mise en ligne. Aucun
-                acompte n&apos;est demandé. Le paiement est réalisé par
-                virement bancaire.
-              </p>
-              <p>
-                <span className="font-semibold text-fg">
-                  Abonnements mensuels
-                </span>
-                {" "}: les formules Présence, Visibilité et Croissance sont
-                facturées mensuellement, par prélèvement ou virement, à la
-                date anniversaire de la souscription.
-              </p>
-              <p>
-                Tout retard de paiement entraîne, sans mise en demeure
-                préalable, l&apos;application de pénalités de retard au
-                taux légal en vigueur, ainsi qu&apos;une indemnité
-                forfaitaire pour frais de recouvrement de 40€ conformément à
-                l&apos;article L441-10 du Code de commerce.
-              </p>
-            </div>
-          </section>
-
-          <section>
-            <h2 className="font-display text-2xl font-bold tracking-tight text-fg md:text-3xl">
-              5. Délais de livraison
-            </h2>
-            <div className="mt-4 space-y-4">
-              <p>
-                Pour un site vitrine standard, le délai de livraison est de
-                2 semaines en moyenne à compter de la réception du devis
-                signé et des éléments nécessaires (textes, photos, logo,
-                accès au nom de domaine le cas échéant).
-              </p>
-              <p>
-                Ces délais sont donnés à titre indicatif et peuvent être
-                ajustés selon la complexité du projet ou les délais de
-                retour du Client sur les validations intermédiaires. Tout
-                retard imputable au Client (validation tardive, contenus
-                non transmis, etc.) prolonge d&apos;autant le délai de
-                livraison.
-              </p>
-            </div>
-          </section>
-
-          <section>
-            <h2 className="font-display text-2xl font-bold tracking-tight text-fg md:text-3xl">
-              6. Garantie satisfait ou remboursé 30 jours
-            </h2>
-            <div className="mt-4 space-y-4">
-              <p>
-                Pour les sites créés (prestation de création unique), le
-                Client dispose d&apos;une garantie de 30 jours à compter de
-                la livraison du site. Si le Client n&apos;est pas satisfait
-                du résultat, il peut demander :
-              </p>
-              <ul className="ml-6 list-disc space-y-2">
-                <li>
-                  soit des modifications sans frais supplémentaires jusqu&apos;à
-                  ce que le site corresponde à ses attentes initiales (dans
-                  la limite du cahier des charges convenu) ;
-                </li>
-                <li>
-                  soit le remboursement intégral du montant versé pour la
-                  création du site.
-                </li>
-              </ul>
-              <p>
-                La demande doit être adressée au Prestataire par email ou
-                WhatsApp dans le délai de 30 jours suivant la livraison. La
-                garantie ne couvre pas les frais d&apos;abonnement mensuel
-                déjà consommés (hébergement, nom de domaine, etc.), ni les
-                demandes hors périmètre du devis initial.
-              </p>
-            </div>
-          </section>
-
-          <section>
-            <h2 className="font-display text-2xl font-bold tracking-tight text-fg md:text-3xl">
-              7. Hébergement et maintenance
-            </h2>
-            <div className="mt-4 space-y-4">
-              <p>
-                L&apos;hébergement du site est assuré dans le cadre des
-                formules d&apos;abonnement Présence, Visibilité ou
-                Croissance. Le site est hébergé sur l&apos;infrastructure
-                Vercel (États-Unis / Europe), partenaire technique du
-                Prestataire.
-              </p>
-              <p>
-                La maintenance comprend les mises à jour de sécurité, les
-                correctifs techniques et la surveillance de la
-                disponibilité du site. Les évolutions fonctionnelles ou
-                graphiques majeures font l&apos;objet d&apos;un devis
-                spécifique.
-              </p>
-            </div>
-          </section>
-
-          <section>
-            <h2 className="font-display text-2xl font-bold tracking-tight text-fg md:text-3xl">
-              8. Obligations du Client
-            </h2>
-            <div className="mt-4 space-y-4">
-              <p>
-                Le Client s&apos;engage à fournir au Prestataire, dans des
-                délais raisonnables, l&apos;ensemble des éléments
-                nécessaires à la réalisation des prestations : contenus
-                rédactionnels, photographies, logo, identité visuelle,
-                accès aux services tiers (nom de domaine, comptes
-                existants).
-              </p>
-              <p>
-                Le Client garantit qu&apos;il dispose des droits
-                d&apos;exploitation sur l&apos;ensemble des éléments
-                transmis et que ceux-ci ne portent pas atteinte aux droits
-                de tiers. Le Client est seul responsable du contenu publié
-                sur son site.
-              </p>
-            </div>
-          </section>
-
-          <section>
-            <h2 className="font-display text-2xl font-bold tracking-tight text-fg md:text-3xl">
-              9. Propriété intellectuelle
-            </h2>
-            <div className="mt-4 space-y-4">
-              <p>
-                Pendant la durée de l&apos;abonnement, le Client dispose
-                d&apos;un droit d&apos;usage exclusif sur le site livré.
-                Les fichiers sources (code, design, contenus) restent
-                hébergés et maintenus par le Prestataire.
-              </p>
-              <p>
-                À la fin de l&apos;abonnement, et conformément à
-                l&apos;engagement public du Prestataire, l&apos;ensemble
-                des fichiers sources du site est transmis au Client, qui en
-                devient pleinement propriétaire et peut les héberger
-                ailleurs s&apos;il le souhaite.
-              </p>
-              <p>
-                Les bibliothèques, polices et icônes tierces utilisées
-                restent soumises à leurs licences respectives.
-              </p>
-            </div>
-          </section>
-
-          <section>
-            <h2 className="font-display text-2xl font-bold tracking-tight text-fg md:text-3xl">
-              10. Résiliation
-            </h2>
-            <div className="mt-4 space-y-4">
-              <p>
-                Les abonnements mensuels sont sans engagement de durée et
-                sans frais de résiliation. Le Client peut résilier son
-                abonnement à tout moment, par email ou WhatsApp adressé au
-                Prestataire. La résiliation prend effet à la fin du cycle
-                de facturation suivant le mois en cours : le mois en cours
-                ainsi que le mois suivant restent dus, puis le Client est
-                libre.
-              </p>
-              <p>
-                En cas de manquement grave de l&apos;une des parties à ses
-                obligations, l&apos;autre partie pourra résilier le contrat
-                de plein droit, après mise en demeure restée sans effet
-                pendant trente (30) jours.
-              </p>
-            </div>
-          </section>
-
-          <section>
-            <h2 className="font-display text-2xl font-bold tracking-tight text-fg md:text-3xl">
-              11. Responsabilité
-            </h2>
-            <div className="mt-4 space-y-4">
-              <p>
-                Le Prestataire est tenu à une obligation de moyens dans
-                l&apos;exécution de ses prestations. Il met en œuvre toutes
-                les diligences raisonnables pour assurer la qualité, la
-                sécurité et la disponibilité du site.
-              </p>
-              <p>
-                La responsabilité du Prestataire ne saurait être engagée en
-                cas de force majeure, de défaillance des réseaux de
-                télécommunication, d&apos;interruption des services
-                d&apos;hébergement par un tiers, ou de mauvaise utilisation
-                du site par le Client.
-              </p>
-              <p>
-                En tout état de cause, la responsabilité du Prestataire est
-                plafonnée au montant total effectivement perçu pour la
-                prestation concernée au cours des douze (12) derniers
-                mois.
-              </p>
-            </div>
-          </section>
-
-          <section>
-            <h2 className="font-display text-2xl font-bold tracking-tight text-fg md:text-3xl">
-              12. Données personnelles
-            </h2>
-            <p className="mt-4">
-              Les modalités de traitement des données personnelles dans le
-              cadre de l&apos;exécution des présentes sont détaillées dans
-              la{" "}
-              <Link
-                href="/politique-confidentialite"
-                className="text-fg underline decoration-fg-subtle underline-offset-4 transition-colors hover:text-brand hover:decoration-brand"
-              >
-                politique de confidentialité
-              </Link>
-              .
-            </p>
-          </section>
-
-          <section>
-            <h2 className="font-display text-2xl font-bold tracking-tight text-fg md:text-3xl">
-              13. Médiation de la consommation
-            </h2>
-            <p className="mt-4">
-              Conformément aux articles L611-1 et suivants du Code de la
-              consommation, le Client consommateur a la possibilité de
-              recourir gratuitement à un médiateur de la consommation en
-              cas de litige non résolu à l&apos;amiable. Le Prestataire
-              a désigné comme médiateur :
-            </p>
-            <p className="mt-4">
-              <span className="font-semibold text-fg">
-                CM2C — Centre de Médiation de la Consommation de
-                Conciliateurs de Justice
-              </span>
-              <br />
-              14 rue Saint-Jean — 75017 Paris
-              <br />
-              Site web :{" "}
-              <a
-                href="https://www.cm2c.net"
-                target="_blank"
-                rel="noreferrer noopener"
-                className="text-fg underline decoration-fg-subtle underline-offset-4 transition-colors hover:text-brand hover:decoration-brand"
-              >
-                www.cm2c.net
-              </a>
-              <br />
-              Email :{" "}
-              <a
-                href="mailto:cm2c@cm2c.net"
-                className="text-fg transition-colors hover:text-brand"
-              >
-                cm2c@cm2c.net
-              </a>
-            </p>
-            <p className="mt-4">
-              La saisine du médiateur doit intervenir dans un délai d&apos;un
-              an à compter de la réclamation écrite adressée au Prestataire.
-              Ce recours est exclusivement ouvert aux Clients consommateurs
-              (personnes physiques n&apos;agissant pas à titre professionnel).
-            </p>
-          </section>
-
-          <section>
-            <h2 className="font-display text-2xl font-bold tracking-tight text-fg md:text-3xl">
-              14. Litiges et droit applicable
-            </h2>
-            <div className="mt-4 space-y-4">
-              <p>
-                Les présentes CGV sont régies par le droit français. En
-                cas de litige, et après tentative de résolution amiable, les
-                tribunaux français seront seuls compétents.
-              </p>
-              <p>
-                Pour les Clients consommateurs, la juridiction compétente
-                est celle du lieu de leur domicile ou du lieu d&apos;exécution
-                de la prestation. Pour les Clients professionnels, le
-                tribunal compétent est celui du ressort du siège social du
-                Prestataire.
-              </p>
-            </div>
-          </section>
-
-          <section>
-            <h2 className="font-display text-2xl font-bold tracking-tight text-fg md:text-3xl">
-              15. Contact
-            </h2>
-            <p className="mt-4">
-              Pour toute question relative aux présentes CGV, vous pouvez
-              contacter le Prestataire par email à{" "}
-              <ObfuscatedEmail
-                className="text-fg transition-colors hover:text-brand"
-                label="loïc[at]nowakowski-web.fr"
-              />{" "}
-              ou par téléphone au{" "}
-              <a
-                href="tel:+33652769372"
-                className="text-fg transition-colors hover:text-brand"
-              >
-                06 52 76 93 72
-              </a>
-              .
-            </p>
-          </section>
+          {SECTIONS.map((section, index) => (
+            <section key={section.title}>
+              <h2 className="font-display text-2xl font-bold tracking-tight text-fg md:text-3xl">
+                {index + 1}. {section.title}
+              </h2>
+              <div className="mt-4 space-y-4">{section.content}</div>
+            </section>
+          ))}
         </article>
-
-        <footer className="mt-16 border-t border-border pt-8">
-          <p className="text-sm text-fg-subtle">
-            Dernière mise à jour : mai 2026.
-          </p>
-        </footer>
       </div>
     </main>
     <Footer />

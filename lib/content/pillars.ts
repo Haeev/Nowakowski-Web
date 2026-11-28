@@ -1,8 +1,8 @@
 import {
-  MapPin,
-  Zap,
-  ShieldCheck,
+  Eye,
+  Gauge,
   MessageCircle,
+  Unlock,
   type LucideIcon,
 } from "lucide-react"
 
@@ -14,27 +14,28 @@ export type Pillar = {
 
 export const PILLARS: Pillar[] = [
   {
-    icon: MapPin,
-    title: "Direct",
+    icon: Eye,
+    title: "Vous voyez avant de payer",
     description:
-      "Vous parlez à la personne qui fait votre site, pas à un commercial. Une seule personne, du devis à la livraison.",
+      "La maquette existe avant la commande. Vous achetez ce que vous avez sous les yeux, pas une promesse.",
   },
   {
-    icon: Zap,
-    title: "Rapide",
-    description: "Site livré sous 2 semaines. Pas 3 mois d'attente.",
+    icon: Gauge,
+    title: "Mesurable",
+    description:
+      "Vitesse et accessibilité se mesurent avec l'outil de Google. Vous pouvez comparer votre site actuel et la maquette vous-même.",
   },
   {
-    icon: ShieldCheck,
-    title: "Garantie 30 jours",
+    icon: Unlock,
+    title: "Libre de partir",
     description:
-      "Pas satisfait dans le mois suivant la livraison ? Je modifie sans frais ou je rembourse intégralement.",
+      "Trois mois d'engagement au plus. Le nom de domaine est à vous, les fichiers du site aussi.",
   },
   {
     icon: MessageCircle,
-    title: "Joignable",
+    title: "Une seule personne",
     description:
-      "Un numéro, un WhatsApp. Pas un formulaire qui disparaît.",
+      "Vous m'écrivez, je réponds par écrit sous 48 heures ouvrées. Pas de standard, pas de commercial, pas d'appel à caler.",
   },
 ]
 
@@ -44,7 +45,7 @@ export type Commitment = {
 }
 
 export const COMMITMENTS: Commitment[] = [
-  { title: "Joignable directement" },
+  { title: "Tout par écrit, sans appel" },
   { title: "Sans jargon inutile", accent: true },
-  { title: "Garantie 30 jours" },
+  { title: "Aucune promesse de référencement" },
 ]

@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs"
+
 /** @type {import('next').NextConfig} */
 const securityHeaders = [
   { key: "X-Content-Type-Options", value: "nosniff" },
@@ -12,6 +14,17 @@ const securityHeaders = [
     value: "max-age=63072000; includeSubDomains; preload",
   },
 ]
+
+// Articles de blog fusionnés : liste transmise par la session seo le 28/11/2026,
+// tenue dans lib/content/blog-redirects.json (lue aussi par le plan du site).
+// « trades » : cinq articles par métier, à vider si Loïc choisit de les garder.
+const blogRedirects = JSON.parse(
+  readFileSync(new URL("./lib/content/blog-redirects.json", import.meta.url), "utf8"),
+)
+const BLOG_REDIRECTS = Object.entries({
+  ...blogRedirects.merged,
+  ...blogRedirects.trades,
+})
 
 const nextConfig = {
   reactStrictMode: true,
@@ -43,6 +56,13 @@ const nextConfig = {
         destination: "/blog/combien-coute-un-site-internet",
         permanent: true,
       },
+      ...BLOG_REDIRECTS.map(
+        ([slug, destination]) => ({
+          source: `/blog/${slug}`,
+          destination,
+          permanent: true,
+        }),
+      ),
     ]
   },
   images: {

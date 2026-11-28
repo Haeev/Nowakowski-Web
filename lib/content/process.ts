@@ -1,3 +1,5 @@
+import { OFFER } from "./offer"
+
 export type ProcessStep = {
   step: number
   title: string
@@ -8,30 +10,30 @@ export type ProcessStep = {
 export const PROCESS_STEPS: ProcessStep[] = [
   {
     step: 1,
-    title: "Devis",
-    duration: "Sous 24h",
+    title: "Je prépare votre maquette",
+    duration: "Avant de vous écrire",
     description:
-      "Remplissez le formulaire en 2 minutes ou envoyez-moi un WhatsApp. Je vous réponds dans la journée avec un devis détaillé, un tarif précis et une date de livraison estimée. Aucun engagement de votre côté.",
+      "À partir de ce que votre entreprise affiche déjà publiquement : nom, métier, ville. Sans votre logo ni vos photos tant que vous ne me les avez pas confiés.",
   },
   {
     step: 2,
-    title: "Prise d'info",
-    duration: "30 à 60 min",
+    title: "Vous la regardez",
+    duration: "Sans engagement",
     description:
-      "Un appel ou échange WhatsApp pour comprendre votre activité, vos clients et ce qui vous différencie. Textes, photos, services : je vous guide pas à pas. Rien à préparer à l'avance. Si vous n'avez rien, je m'occupe de tout.",
+      "Vous recevez un lien par e-mail. Vous ouvrez la maquette sur votre téléphone, vous la montrez autour de vous. Si elle ne vous plaît pas, vous ne répondez pas, et c'est tout.",
   },
   {
     step: 3,
-    title: "Maquette",
-    duration: "Moins de 2 semaines",
+    title: "Vous commandez en ligne",
+    duration: "Quelques minutes",
     description:
-      "Vous recevez un aperçu complet de votre futur site avant toute mise en ligne. Vous validez, je corrige, autant de fois que nécessaire. Rien n'est publié sans votre accord explicite.",
+      "Le bouton Commander est sur la maquette. Vous lisez les conditions, vous les acceptez, vous payez par carte. Pas de rendez-vous, pas de papier à renvoyer.",
   },
   {
     step: 4,
-    title: "Mise en ligne",
-    duration: "Le jour J",
+    title: "Votre site est en ligne",
+    duration: `Sous ${OFFER.goLiveDays} jours`,
     description:
-      "Je publie sur votre nom de domaine, configure l'hébergement et active vos emails pro. Votre site est soumis à Google dès le premier jour. Je reste joignable par WhatsApp pour toute question après la livraison.",
+      "J'enregistre le nom de domaine à votre nom, j'intègre vos textes et vos photos, je remets votre fiche Google au propre. Ensuite, un message suffit pour chaque modification.",
   },
 ]

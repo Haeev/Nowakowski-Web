@@ -16,7 +16,7 @@ const variantClasses: Record<ButtonVariant, string> = {
   primary:
     "bg-brand text-white shadow-soft hover:shadow-brand-glow",
   outline:
-    "border-2 border-brand text-brand hover:bg-brand hover:text-white",
+    "border-2 border-brand text-brand-700 hover:bg-brand hover:text-white dark:text-brand-400 dark:hover:text-white",
 }
 
 const sizeClasses: Record<ButtonSize, string> = {

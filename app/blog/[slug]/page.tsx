@@ -1,3 +1,4 @@
+import { isRedirectedBlogSlug } from "@/lib/content/blog-redirects"
 import type { Metadata } from "next"
 import Image from "next/image"
 import Link from "next/link"
@@ -21,18 +22,21 @@ export const revalidate = 60
 export const dynamicParams = true
 
 type PageProps = {
-  params: { slug: string }
+  params: Promise<{ slug: string }>
 }
 
 export const generateStaticParams = async () => {
   const slugs = await getArticlesSlugs()
-  return slugs.map((slug) => ({ slug }))
+  return slugs
+    .filter((slug) => !isRedirectedBlogSlug(slug))
+    .map((slug) => ({ slug }))
 }
 
 export const generateMetadata = async ({
   params,
 }: PageProps): Promise<Metadata> => {
-  const article = await getArticleBySlug(params.slug)
+  const { slug } = await params
+  const article = await getArticleBySlug(slug)
   if (!article) {
     return {
       title: "Article introuvable",
@@ -95,7 +99,8 @@ const CATEGORY_LABELS: Record<string, string> = {
 const formatCategory = (slug: string) => CATEGORY_LABELS[slug] ?? slug
 
 const ArticlePage = async ({ params }: PageProps) => {
-  const article = await getArticleBySlug(params.slug)
+  const { slug } = await params
+  const article = await getArticleBySlug(slug)
   if (!article) notFound()
 
   const heroImage = urlForImage(article.mainImage)?.width(1600).height(900).url()
@@ -208,7 +213,7 @@ const ArticlePage = async ({ params }: PageProps) => {
                   </h2>
                   <p className="mt-3 text-sm leading-relaxed text-fg-muted">
                     Artisans et PME de Forbach, Sarreguemines, Stiring-Wendel
-                    et Saint-Avold : pages locales, devis gratuit sous 24h.
+                    et Saint-Avold : une page par ville, un seul prix affiché.
                   </p>
                   <Link
                     href="/creation-site-internet-moselle-est"

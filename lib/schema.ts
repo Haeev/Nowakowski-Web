@@ -5,12 +5,41 @@ import {
   getLocalPagePath,
   PILLAR_SLUG,
 } from "@/lib/content/local-pages"
+import { OFFER, OFFER_LABELS } from "@/lib/content/offer"
 import { getEmail, siteConfig } from "@/lib/site-config"
 
 export const SCHEMA_SITE_URL = siteConfig.productionUrl
 
-const PHONE = siteConfig.contact.phoneRaw
 const EMAIL = getEmail()
+
+/** Offre unique « site prêt » : mise en ligne payée une fois, puis abonnement. */
+export const buildOfferJsonLd = () => ({
+  "@type": "Offer" as const,
+  name: OFFER.name,
+  description: `Site vitrine de ${OFFER.pageCount} pages pour artisans, maquette visible avant l'achat. ${OFFER_LABELS.priceLine}, ${OFFER_LABELS.commitment}.`,
+  url: `${SCHEMA_SITE_URL}/#tarifs`,
+  priceCurrency: "EUR",
+  priceSpecification: [
+    {
+      "@type": "UnitPriceSpecification" as const,
+      name: "Mise en ligne",
+      price: String(OFFER.setupPrice),
+      priceCurrency: "EUR",
+    },
+    {
+      "@type": "UnitPriceSpecification" as const,
+      name: "Abonnement mensuel",
+      price: String(OFFER.monthlyPrice),
+      priceCurrency: "EUR",
+      unitCode: "MON",
+      referenceQuantity: {
+        "@type": "QuantitativeValue" as const,
+        value: "1",
+        unitCode: "MON",
+      },
+    },
+  ],
+})
 
 export const SCHEMA_PUBLISHER = {
   "@type": "Organization" as const,
@@ -157,7 +186,6 @@ export const buildLocalPageJsonLd = (page: LocalPage) => {
         legalName: siteConfig.legalName,
         description: page.seo.description,
         url: pageUrl,
-        telephone: PHONE,
         email: EMAIL,
         address: {
           "@type": "PostalAddress",
@@ -176,25 +204,13 @@ export const buildLocalPageJsonLd = (page: LocalPage) => {
         image: `${SCHEMA_SITE_URL}/og-image.jpg`,
         priceRange: "€€",
         currenciesAccepted: "EUR",
-        paymentAccepted: "Virement bancaire",
+        paymentAccepted: "Carte bancaire",
         founder: {
           "@type": "Person",
           name: siteConfig.founder.fullName,
           url: `${SCHEMA_SITE_URL}/about`,
         },
-        makesOffer: [
-          {
-            "@type": "Offer",
-            name: "Création de site vitrine",
-            description: `Site vitrine professionnel pour artisans et PME à ${page.city}, livré sous 2 semaines en moyenne.`,
-            priceSpecification: {
-              "@type": "PriceSpecification",
-              price: "1000",
-              priceCurrency: "EUR",
-              minPrice: "1000",
-            },
-          },
-        ],
+        makesOffer: [buildOfferJsonLd()],
       },
       {
         "@type": "FAQPage",
@@ -222,7 +238,7 @@ export const buildBlogIndexJsonLd = (articles: ArticleListItem[]) => ({
       url: `${SCHEMA_SITE_URL}/blog`,
       name: "Blog Nowakowski Web",
       description:
-        "Conseils, astuces et actualités sur la création de sites web pour artisans et PME en Moselle et Grand Est.",
+        "Conseils sur la création de sites web pour artisans en Moselle.",
       inLanguage: "fr-FR",
       publisher: SCHEMA_PUBLISHER,
       blogPost: articles.map((article) => ({

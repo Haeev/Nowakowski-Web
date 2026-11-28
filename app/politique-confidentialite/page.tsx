@@ -65,16 +65,6 @@ const PolitiqueConfidentialitePage = () => (
                 .
               </p>
               <p>
-                Téléphone :{" "}
-                <a
-                  href="tel:+33652769372"
-                  className="text-fg transition-colors hover:text-brand"
-                >
-                  06 52 76 93 72
-                </a>
-                .
-              </p>
-              <p>
                 Compte tenu de la taille de la structure, aucun Délégué à la
                 Protection des Données (DPO) n&apos;a été désigné : Loïc
                 Nowakowski est votre point de contact unique pour toute
@@ -102,6 +92,24 @@ const PolitiqueConfidentialitePage = () => (
                   téléphone.
                 </li>
                 <li>Contenu du message libre que vous m&apos;adressez.</li>
+              </ul>
+              <h3 className="font-display text-lg font-semibold text-fg">
+                Lors d&apos;une commande en ligne
+              </h3>
+              <ul className="ml-6 list-disc space-y-2">
+                <li>
+                  Référence de votre maquette, transmise dans le lien de
+                  commande.
+                </li>
+                <li>
+                  Date et heure d&apos;acceptation des conditions générales de
+                  vente, et version acceptée.
+                </li>
+                <li>
+                  Coordonnées de facturation et données de carte, saisies
+                  directement sur la page de paiement Stripe : ce site ne les
+                  reçoit pas.
+                </li>
               </ul>
               <h3 className="font-display text-lg font-semibold text-fg">
                 Via la mesure d&apos;audience (Plausible Analytics)
@@ -301,6 +309,20 @@ const PolitiqueConfidentialitePage = () => (
                 </li>
                 <li>
                   <span className="font-semibold text-fg">
+                    Stripe Payments Europe, Limited
+                  </span>
+                  {" "}(Dublin, Irlande), paiement en ligne des commandes.
+                  Lorsque vous commandez, vos coordonnées de facturation et
+                  vos données de carte sont saisies sur une page hébergée par
+                  Stripe : elles ne transitent pas par ce site et je n&apos;y
+                  ai pas accès. La date d&apos;acceptation des conditions
+                  générales de vente et la référence de votre maquette sont
+                  jointes à la commande. Stripe peut transférer des données
+                  hors de l&apos;Union européenne dans le cadre de ses propres
+                  garanties contractuelles.
+                </li>
+                <li>
+                  <span className="font-semibold text-fg">
                     Plausible Analytics
                   </span>
                   , mesure d&apos;audience anonyme, données hébergées
@@ -321,9 +343,10 @@ const PolitiqueConfidentialitePage = () => (
               <p>
                 Les données hébergées en Union européenne (Plausible, Vercel,
                 Resend) ne font l&apos;objet d&apos;aucun transfert hors UE.
-                Seuls les services Google peuvent impliquer un transfert vers
-                les États-Unis, soumis à votre consentement préalable pour
-                les cookies de mesure.
+                Les services Google peuvent impliquer un transfert vers les
+                États-Unis, soumis à votre consentement préalable pour les
+                cookies de mesure. Stripe n&apos;intervient que si vous passez
+                commande.
               </p>
             </div>
           </section>
@@ -477,7 +500,7 @@ const PolitiqueConfidentialitePage = () => (
 
         <footer className="mt-16 border-t border-border pt-8">
           <p className="text-sm text-fg-subtle">
-            Dernière mise à jour : juin 2026.
+            Dernière mise à jour : décembre 2026.
           </p>
         </footer>
       </div>

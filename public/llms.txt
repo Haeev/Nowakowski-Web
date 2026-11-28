@@ -1,36 +1,42 @@
 # Nowakowski Web
-> Création de sites web professionnels pour artisans et PME en Moselle et Grand Est, France. Conforme RGPD et RGAA.
+> Sites web pour artisans en Moselle-Est, France. La maquette du site est préparée avant l'achat : le client la voit, puis commande en ligne.
 
-## Services
-- Création de site vitrine : à partir de 1 000€, livré sous 2 semaines
-- Formule Présence : 29€ TTC/mois, hébergement, nom de domaine, sauvegardes, mises à jour, 2 emails pro inclus
-- Formule Visibilité : 69€ TTC/mois, tout Présence + 1 article SEO/mois + suivi SEO local + 3 emails pro inclus
-- Formule Croissance : 179€ TTC/mois, tout Visibilité + 4 articles SEO/mois + publication via WhatsApp + -33% sur les services à la carte + 5 emails pro inclus
+## Offre « Site prêt »
+- 290 € de mise en ligne, puis 29 € par mois (TVA non applicable, art. 293 B du CGI)
+- 3 mois d'engagement au plus, puis résiliation à tout moment par simple message
+- Site de 5 pages, en ligne sous 7 jours après la commande
+- Nom de domaine enregistré au nom du client
+- Hébergement en Europe et maintenance inclus
+- Modifications par simple message
+- Fiche Google remise au propre
+- Version allemande incluse
+- Site exportable : le client garde ses fichiers et son nom de domaine s'il part
+- Commande et paiement en ligne, par carte, sans appel ni rendez-vous : tous les échanges se font par écrit
 
-## Engagements
-- Garantie satisfait ou remboursé 30 jours sur la prestation de création
-- Abonnements sans engagement de durée et sans frais de résiliation
-- Paiement intégral à la livraison, juste avant la mise en ligne : aucun acompte (virement bancaire)
+## Ce que l'offre ne comprend pas
+- Aucune adresse e-mail hébergée
+- Aucune promesse de position sur Google ni de volume de trafic
+- Boutique en ligne et développements sur mesure : sur devis
 
-## Hébergement et données
-- Domaine et emails : OVH (France)
-- Hébergement du site : Vercel, infrastructure hébergée en Europe (région Francfort)
-- Envoi des emails de contact : Resend (Union Européenne)
-- Aucune donnée transférée hors UE
+## Preuves
+- Étude de cas d'un site réel : https://nowakowski-web.fr/realisations/wardogs-france
+- Outil de mesure gratuit (Google PageSpeed Insights) : https://nowakowski-web.fr/audit-gratuit
+- Les sites de démonstration par métier sont des entreprises fictives, pas des clients
 
 ## Zone géographique
-Forbach, Sarreguemines, Metz, Saint-Avold, Stiring-Wendel, Moselle (57), Grand Est, France
+Forbach, Stiring-Wendel, Sarreguemines, Saint-Avold, Metz, Moselle-Est (57), France
 
 ## Pages clés
 - Accueil : https://nowakowski-web.fr
+- Réalisations : https://nowakowski-web.fr/realisations
 - À propos : https://nowakowski-web.fr/about
 - Blog : https://nowakowski-web.fr/blog
-- Mentions légales : https://nowakowski-web.fr/mentions-legales
 - CGV : https://nowakowski-web.fr/cgv
+- Mentions légales : https://nowakowski-web.fr/mentions-legales
 - Politique de confidentialité : https://nowakowski-web.fr/politique-confidentialite
 - Déclaration d'accessibilité : https://nowakowski-web.fr/accessibilite
 
 ## Contact
 - Email : loic@nowakowski-web.fr
-- Téléphone : 06 52 76 93 72
+- WhatsApp (messages écrits) : lien sur le site
 - Formulaire : https://nowakowski-web.fr/#contact

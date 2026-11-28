@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next"
-import dynamic from "next/dynamic"
-import { Poppins, Inter } from "next/font/google"
+import { DM_Sans, Syne } from "next/font/google"
 import Script from "next/script"
 import { SpeedInsights } from "@vercel/speed-insights/next"
 import Providers from "./providers"
@@ -9,26 +8,19 @@ import { getSiteUrl, getSiteUrlObject, isProduction } from "@/lib/env"
 import { getGoogleConsentInitScript } from "@/lib/consent"
 import { siteConfig } from "@/lib/site-config"
 import PreviewBanner from "@/components/ui/PreviewBanner"
+import { AuditWidget, CookieBanner } from "@/components/layout/ClientWidgets"
 
-const AuditWidget = dynamic(() => import("@/components/audit/AuditWidget"), {
-  ssr: false,
-})
-
-const CookieBanner = dynamic(() => import("@/components/consent/CookieBanner"), {
-  ssr: false,
-})
-
-const poppins = Poppins({
+const syne = Syne({
   subsets: ["latin"],
   weight: ["600", "700", "800"],
-  variable: "--font-poppins",
+  variable: "--font-display",
   display: "optional",
 })
 
-const inter = Inter({
+const dmSans = DM_Sans({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
-  variable: "--font-inter",
+  variable: "--font-sans",
   display: "optional",
 })
 
@@ -49,11 +41,10 @@ const SITE_URL = getSiteUrl()
 export const metadata: Metadata = {
   metadataBase: getSiteUrlObject(),
   title: {
-    default: `${siteConfig.name} : Sites web pour artisans en Moselle et Grand Est`,
+    default: `${siteConfig.name} : sites web pour artisans en Moselle`,
     template: `%s | ${siteConfig.name}`,
   },
-  description:
-    "Création de sites web professionnels pour artisans et PME en Moselle. Conformes RGPD et RGAA. À partir de 1 000€. Livrés sous 2 semaines.",
+  description: siteConfig.description,
   manifest: "/manifest.json",
   icons: {
     icon: [
@@ -110,23 +101,21 @@ export const metadata: Metadata = {
     locale: "fr_FR",
     url: SITE_URL,
     siteName: siteConfig.name,
-    title: `${siteConfig.name} : sites web pour artisans à Forbach et en Moselle`,
-    description:
-      "Sites web professionnels pour artisans et PME à Forbach et en Moselle. À partir de 1 000€, livré sous 2 semaines. Hébergement inclus.",
+    title: `${siteConfig.name} : sites web pour artisans en Moselle`,
+    description: siteConfig.description,
     images: [
       {
         url: "/og-image.jpg",
         width: 1200,
         height: 630,
-        alt: `${siteConfig.name} : Création de sites web Moselle Grand Est`,
+        alt: `${siteConfig.name} : sites web pour artisans en Moselle`,
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
     title: `${siteConfig.name} : sites web pour artisans en Moselle`,
-    description:
-      "Sites web professionnels pour artisans et PME à Forbach et en Moselle. À partir de 1 000€, livré sous 2 semaines. Hébergement inclus.",
+    description: siteConfig.description,
     images: ["/og-image.jpg"],
   },
   alternates: {
@@ -152,7 +141,7 @@ const RootLayout = ({ children }: { children: React.ReactNode }) => (
   <html
     lang="fr"
     suppressHydrationWarning
-    className={`${poppins.variable} ${inter.variable}`}
+    className={`${syne.variable} ${dmSans.variable}`}
   >
     <head>
       <script

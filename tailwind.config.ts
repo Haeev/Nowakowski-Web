@@ -50,8 +50,8 @@ const config: Config = {
         },
       },
       fontFamily: {
-        display: ["var(--font-poppins)", "sans-serif"],
-        sans: ["var(--font-inter)", "sans-serif"],
+        display: ["var(--font-display)", "sans-serif"],
+        sans: ["var(--font-sans)", "sans-serif"],
       },
       fontSize: {
         "display-sm": ["3rem", { lineHeight: "1.05", letterSpacing: "-0.025em", fontWeight: "800" }],

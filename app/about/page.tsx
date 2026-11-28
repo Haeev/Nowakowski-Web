@@ -13,7 +13,7 @@ import { siteConfig } from "@/lib/site-config"
 
 import Nav from "@/components/layout/Nav"
 import Footer from "@/components/layout/Footer"
-import FloatingCallButton from "@/components/ui/FloatingCallButton"
+import FloatingContactButton from "@/components/ui/FloatingContactButton"
 import SectionLabel from "@/components/ui/SectionLabel"
 import {
   AnimatedSection,
@@ -64,7 +64,7 @@ const VALUES: Value[] = [
     icon: Handshake,
     title: "L'honnêteté avant tout",
     description:
-      "Un devis clair, des délais tenus, un prix qui ne bouge pas en cours de route. Si quelque chose ne va pas vous servir, je vous le dis.",
+      "Un prix affiché avant de commencer, des délais tenus, rien qui ne bouge en cours de route. Si quelque chose ne va pas vous servir, je vous le dis.",
   },
   {
     icon: Sparkles,
@@ -201,8 +201,8 @@ const AboutPage = () => (
                         Spécialités
                       </dt>
                       <dd className="mt-1 text-fg">
-                        Sites vitrine, référencement local, hébergement et
-                        maintenance pour artisans et PME
+                        Sites vitrine pour artisans, fiche Google remise au
+                        propre, hébergement et maintenance
                       </dd>
                     </div>
                     <div>
@@ -266,7 +266,7 @@ const AboutPage = () => (
                     </h2>
                     <p className="mt-3 text-base leading-relaxed text-fg-muted">
                       Pour les échanges B2B ou une première prise de contact en
-                      dehors du site — mon parcours, mes projets et mes
+                      dehors du site : mon parcours, mes projets et mes
                       actualités sont sur LinkedIn.
                     </p>
                   </div>
@@ -362,7 +362,7 @@ const AboutPage = () => (
             </AnimatedItem>
             <AnimatedItem variants={fadeUp}>
               <p className="mt-4 max-w-2xl text-base leading-relaxed text-fg-muted md:text-lg">
-                Le plus simple, c'est de m'en parler. Je réponds sous 24h,
+                Le plus simple, c'est de m'écrire. Je réponds sous 48 heures ouvrées,
                 sans engagement, sans jargon.
               </p>
             </AnimatedItem>
@@ -388,7 +388,7 @@ const AboutPage = () => (
       </section>
     </main>
     <Footer />
-    <FloatingCallButton />
+    <FloatingContactButton />
   </>
 )
 

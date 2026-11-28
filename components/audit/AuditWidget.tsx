@@ -1,5 +1,6 @@
 "use client"
 
+import { usePathname } from "next/navigation"
 import { useEffect, useRef, useState } from "react"
 import { Check, ChevronDown, ChevronUp, Search } from "lucide-react"
 
@@ -15,6 +16,7 @@ const WIDGET_BULLETS = [
 const DESKTOP_MEDIA = "(min-width: 768px)"
 
 const AuditWidget = () => {
+  const pathname = usePathname()
   const [isOpen, setIsOpen] = useState(false)
   const panelRef = useRef<HTMLDivElement>(null)
   const mobileTriggerRef = useRef<HTMLButtonElement>(null)
@@ -79,6 +81,9 @@ const AuditWidget = () => {
       first.focus()
     }
   }
+
+  // Rien ne doit recouvrir le récapitulatif ni le bouton de paiement.
+  if (pathname?.startsWith("/commander")) return null
 
   if (isOpen) {
     return (

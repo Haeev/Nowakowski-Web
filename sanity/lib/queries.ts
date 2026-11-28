@@ -57,7 +57,7 @@ export const getArticleBySlug = async (
   slug: string,
 ): Promise<Article | null> => {
   if (!client) return null
-  const query = groq`*[_type == "article" && slug.current == $slug][0]{
+  const query = groq`*[_type == "article" && slug.current == $slug && defined(publishedAt) && publishedAt <= now()][0]{
     ${articleFullProjection}
   }`
   return client.fetch<Article | null>(query, { slug })
@@ -65,6 +65,6 @@ export const getArticleBySlug = async (
 
 export const getArticlesSlugs = async (): Promise<string[]> => {
   if (!client) return []
-  const query = groq`*[_type == "article" && defined(slug.current)][].slug.current`
+  const query = groq`*[_type == "article" && defined(slug.current) && defined(publishedAt) && publishedAt <= now()][].slug.current`
   return client.fetch<string[]>(query)
 }
