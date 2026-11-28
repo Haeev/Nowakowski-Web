@@ -32,7 +32,7 @@ export const generateMetadata = async ({
   const url = `https://nowakowski-web.fr/realisations/${realisation.slug}`
 
   return {
-    title: `${realisation.title} : étude de cas`,
+    title: `${realisation.title} : site de démonstration`,
     description: realisation.description,
     alternates: { canonical: url },
     openGraph: {
@@ -93,7 +93,7 @@ const RealisationPage = async ({ params }: PageProps) => {
                   </li>
                   <li>
                     <Link
-                      href="/#realisations"
+                      href="/realisations"
                       className="transition-colors hover:text-brand"
                     >
                       Réalisations
@@ -117,7 +117,8 @@ const RealisationPage = async ({ params }: PageProps) => {
               </p>
               {realisation.date && (
                 <p className="mt-4 text-sm text-fg-subtle">
-                  Livré en {formatDate(realisation.date)}
+                  Site de démonstration (entreprise fictive), réalisé en{" "}
+                  {formatDate(realisation.date)}
                 </p>
               )}
             </div>
