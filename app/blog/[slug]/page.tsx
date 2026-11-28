@@ -21,7 +21,7 @@ export const revalidate = 60
 export const dynamicParams = true
 
 type PageProps = {
-  params: { slug: string }
+  params: Promise<{ slug: string }>
 }
 
 export const generateStaticParams = async () => {
@@ -32,7 +32,8 @@ export const generateStaticParams = async () => {
 export const generateMetadata = async ({
   params,
 }: PageProps): Promise<Metadata> => {
-  const article = await getArticleBySlug(params.slug)
+  const { slug } = await params
+  const article = await getArticleBySlug(slug)
   if (!article) {
     return {
       title: "Article introuvable",
@@ -95,7 +96,8 @@ const CATEGORY_LABELS: Record<string, string> = {
 const formatCategory = (slug: string) => CATEGORY_LABELS[slug] ?? slug
 
 const ArticlePage = async ({ params }: PageProps) => {
-  const article = await getArticleBySlug(params.slug)
+  const { slug } = await params
+  const article = await getArticleBySlug(slug)
   if (!article) notFound()
 
   const heroImage = urlForImage(article.mainImage)?.width(1600).height(900).url()

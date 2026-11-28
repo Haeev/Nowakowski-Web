@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from "next"
-import dynamic from "next/dynamic"
 import { Poppins, Inter } from "next/font/google"
 import Script from "next/script"
 import { SpeedInsights } from "@vercel/speed-insights/next"
@@ -9,14 +8,7 @@ import { getSiteUrl, getSiteUrlObject, isProduction } from "@/lib/env"
 import { getGoogleConsentInitScript } from "@/lib/consent"
 import { siteConfig } from "@/lib/site-config"
 import PreviewBanner from "@/components/ui/PreviewBanner"
-
-const AuditWidget = dynamic(() => import("@/components/audit/AuditWidget"), {
-  ssr: false,
-})
-
-const CookieBanner = dynamic(() => import("@/components/consent/CookieBanner"), {
-  ssr: false,
-})
+import { AuditWidget, CookieBanner } from "@/components/layout/ClientWidgets"
 
 const poppins = Poppins({
   subsets: ["latin"],

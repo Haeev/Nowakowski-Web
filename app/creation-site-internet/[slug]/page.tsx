@@ -26,16 +26,17 @@ import {
 import { buildLocalPageJsonLd, SCHEMA_SITE_URL } from "@/lib/schema"
 
 type PageProps = {
-  params: { slug: string }
+  params: Promise<{ slug: string }>
 }
 
 export const generateStaticParams = () =>
   getAllLocalPageSlugs().map((slug) => ({ slug }))
 
-export const generateMetadata = ({
+export const generateMetadata = async ({
   params,
-}: PageProps): Metadata => {
-  const page = getLocalPageBySlug(params.slug)
+}: PageProps): Promise<Metadata> => {
+  const { slug } = await params
+  const page = getLocalPageBySlug(slug)
   if (!page) {
     return {
       title: "Page introuvable",
@@ -112,8 +113,9 @@ const renderSection = (section: LocalPageSection, page: LocalPage) => {
   }
 }
 
-const LocalPage = ({ params }: PageProps) => {
-  const page = getLocalPageBySlug(params.slug)
+const LocalPage = async ({ params }: PageProps) => {
+  const { slug } = await params
+  const page = getLocalPageBySlug(slug)
   if (!page) notFound()
 
   const contactIntro =

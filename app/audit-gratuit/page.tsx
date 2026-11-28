@@ -42,17 +42,18 @@ const CATEGORY_ICONS: Record<AuditCategory, LucideIcon> = {
 }
 
 type AuditGratuitPageProps = {
-  searchParams: {
+  searchParams: Promise<{
     url?: string
     run?: string
-  }
+  }>
 }
 
-const AuditGratuitPage = ({ searchParams }: AuditGratuitPageProps) => {
-  const rawUrl = searchParams.url?.trim() ?? ""
+const AuditGratuitPage = async ({ searchParams }: AuditGratuitPageProps) => {
+  const { url, run } = await searchParams
+  const rawUrl = url?.trim() ?? ""
   const hasUrl = rawUrl !== "" && isValidAuditUrl(rawUrl)
   const normalizedUrl = hasUrl ? normalizeAuditUrl(rawUrl) : ""
-  const resultsKey = `${normalizedUrl}-${searchParams.run ?? "initial"}`
+  const resultsKey = `${normalizedUrl}-${run ?? "initial"}`
 
   if (rawUrl !== "" && !hasUrl) {
     redirect("/audit-gratuit")

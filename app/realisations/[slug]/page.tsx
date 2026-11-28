@@ -11,14 +11,17 @@ import { getAllRealisations, getRealisationBySlug } from "@/lib/realisations"
 import { siteConfig } from "@/lib/site-config"
 
 type PageProps = {
-  params: { slug: string }
+  params: Promise<{ slug: string }>
 }
 
 export const generateStaticParams = () =>
   getAllRealisations().map((realisation) => ({ slug: realisation.slug }))
 
-export const generateMetadata = ({ params }: PageProps): Metadata => {
-  const realisation = getRealisationBySlug(params.slug)
+export const generateMetadata = async ({
+  params,
+}: PageProps): Promise<Metadata> => {
+  const { slug } = await params
+  const realisation = getRealisationBySlug(slug)
   if (!realisation) {
     return {
       title: "Réalisation introuvable",
@@ -51,8 +54,9 @@ const formatDate = (iso: string) =>
     year: "numeric",
   })
 
-const RealisationPage = ({ params }: PageProps) => {
-  const realisation = getRealisationBySlug(params.slug)
+const RealisationPage = async ({ params }: PageProps) => {
+  const { slug } = await params
+  const realisation = getRealisationBySlug(slug)
   if (!realisation) notFound()
 
   const hasLiveUrl =
