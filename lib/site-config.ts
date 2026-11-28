@@ -53,9 +53,6 @@ export const siteConfig = {
 export const getEmail = (): string =>
   siteConfig.contact.emailParts.join("")
 
-export const getTelHref = (): string =>
-  `tel:${siteConfig.contact.phoneRaw}`
-
 export const getWhatsAppHref = (
   customMessage?: string,
 ): string => {

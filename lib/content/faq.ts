@@ -62,13 +62,23 @@ export const FAQ_ITEMS: FaqItem[] = [
     answer: `Après les ${OFFER.commitmentMonths} premiers mois, vous résiliez par simple message, sans frais. Vous recevez les fichiers de votre site et vous conservez votre nom de domaine. Rien n'est retenu.`,
   },
   {
+    question: "Faut-il un appel ou un rendez-vous pour commander ?",
+    answer:
+      "Non. Tout se fait en ligne et par écrit : vous regardez la maquette, vous commandez sur la page de commande, puis nous échangeons par e-mail ou par WhatsApp. Je réponds sous 48 heures ouvrées. Vous gardez une trace écrite de tout ce qui est convenu.",
+  },
+  {
+    question: "Que dois-je fournir après la commande ?",
+    answer:
+      "Les informations pour enregistrer le nom de domaine à votre nom (identité et adresse de l'entreprise), vos textes et vos photos si vous voulez remplacer ceux de la maquette, votre logo si vous en avez un, et un accès à votre fiche Google. Vous envoyez le tout par message, à votre rythme.",
+  },
+  {
     question: "Intervenez-vous uniquement à Forbach ?",
     answer:
-      "Je travaille surtout en Moselle-Est : Forbach, Stiring-Wendel, Sarreguemines, Saint-Avold, et jusqu'à Metz. Tout se fait à distance, par message ou par téléphone.",
+      "Je travaille surtout en Moselle-Est : Forbach, Stiring-Wendel, Sarreguemines, Saint-Avold, et jusqu'à Metz. Tout se fait à distance et par écrit : e-mail, formulaire ou WhatsApp.",
   },
   {
     question: "Et si j'ai besoin de plus qu'un site de cinq pages ?",
     answer:
-      "Une boutique en ligne, une prise de rendez-vous, un espace client : c'est possible, sur devis, après discussion. L'offre à prix fixe couvre le site vitrine.",
+      "Une boutique en ligne, une prise de rendez-vous, un espace client : c'est possible, sur devis, après un échange par écrit. L'offre à prix fixe couvre le site vitrine.",
   },
 ]

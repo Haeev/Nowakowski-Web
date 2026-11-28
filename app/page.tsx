@@ -4,7 +4,7 @@ import Footer from "@/components/layout/Footer"
 import Hero from "@/components/sections/Hero"
 import Processus from "@/components/sections/Processus"
 import JsonLd from "@/components/sections/JsonLd"
-import FloatingCallButton from "@/components/ui/FloatingCallButton"
+import FloatingContactButton from "@/components/ui/FloatingContactButton"
 import BlogTeaser from "@/components/sections/BlogTeaser"
 import LocalZones from "@/components/sections/LocalZones"
 
@@ -34,7 +34,7 @@ const HomePage = async () => (
       <Contact />
     </main>
     <Footer />
-    <FloatingCallButton />
+    <FloatingContactButton />
   </>
 )
 

@@ -6,7 +6,7 @@ import { ArrowLeft, ChevronRight, ExternalLink } from "lucide-react"
 
 import Nav from "@/components/layout/Nav"
 import Footer from "@/components/layout/Footer"
-import FloatingCallButton from "@/components/ui/FloatingCallButton"
+import FloatingContactButton from "@/components/ui/FloatingContactButton"
 import { getAllRealisations, getRealisationBySlug } from "@/lib/realisations"
 import { siteConfig } from "@/lib/site-config"
 
@@ -183,7 +183,7 @@ const RealisationPage = async ({ params }: PageProps) => {
         </article>
       </main>
       <Footer />
-      <FloatingCallButton />
+      <FloatingContactButton />
     </>
   )
 }

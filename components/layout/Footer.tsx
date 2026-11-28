@@ -1,7 +1,7 @@
 import Link from "next/link"
 import { Linkedin } from "lucide-react"
 import ObfuscatedEmail from "../ui/ObfuscatedEmail"
-import { getTelHref, siteConfig } from "@/lib/site-config"
+import { siteConfig } from "@/lib/site-config"
 import {
   FOOTER_LEGAL_LINKS,
   FOOTER_LOCAL_LINKS,
@@ -45,14 +45,6 @@ const Footer = () => (
         <div className="md:justify-self-end md:text-right">
           <p className="text-sm">
             <ObfuscatedEmail className="text-fg transition-colors hover:text-brand" />
-          </p>
-          <p className="mt-1 text-sm">
-            <a
-              href={getTelHref()}
-              className="text-fg transition-colors hover:text-brand"
-            >
-              {siteConfig.contact.phoneDisplay}
-            </a>
           </p>
           <p className="mt-1 text-sm">
             <a

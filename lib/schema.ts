@@ -10,7 +10,6 @@ import { getEmail, siteConfig } from "@/lib/site-config"
 
 export const SCHEMA_SITE_URL = siteConfig.productionUrl
 
-const PHONE = siteConfig.contact.phoneRaw
 const EMAIL = getEmail()
 
 /** Offre unique « site prêt » : mise en ligne payée une fois, puis abonnement. */
@@ -187,7 +186,6 @@ export const buildLocalPageJsonLd = (page: LocalPage) => {
         legalName: siteConfig.legalName,
         description: page.seo.description,
         url: pageUrl,
-        telephone: PHONE,
         email: EMAIL,
         address: {
           "@type": "PostalAddress",

@@ -13,7 +13,7 @@ import AuditResults from "@/components/audit/AuditResults"
 import AuditUrlForm from "@/components/audit/AuditUrlForm"
 import Footer from "@/components/layout/Footer"
 import Nav from "@/components/layout/Nav"
-import FloatingCallButton from "@/components/ui/FloatingCallButton"
+import FloatingContactButton from "@/components/ui/FloatingContactButton"
 import { AUDIT_CATEGORIES } from "@/lib/audit/categories"
 import type { AuditCategory } from "@/lib/audit/types"
 import { isValidAuditUrl, normalizeAuditUrl } from "@/lib/audit/url"
@@ -157,7 +157,7 @@ const AuditGratuitPage = async ({ searchParams }: AuditGratuitPageProps) => {
         )}
       </main>
       <Footer />
-      <FloatingCallButton />
+      <FloatingContactButton />
     </>
   )
 }

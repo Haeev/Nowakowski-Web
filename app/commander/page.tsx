@@ -23,6 +23,32 @@ type CommanderPageProps = {
   searchParams: Promise<{ ref?: string; erreur?: string }>
 }
 
+const ORDER_QUESTIONS: { question: string; answer: string }[] = [
+  {
+    question: "Faut-il un appel ou un rendez-vous ?",
+    answer:
+      "Non. La commande se fait ici, en ligne. Ensuite, tous nos échanges se font par écrit, par e-mail ou par WhatsApp, et je réponds sous 48 heures ouvrées.",
+  },
+  {
+    question: "Que se passe-t-il après le paiement ?",
+    answer: `Stripe vous envoie le reçu par e-mail. Je vous écris sous 48 heures ouvrées, et votre site est en ligne sous ${OFFER.goLiveDays} jours.`,
+  },
+  {
+    question: "Que dois-je fournir ?",
+    answer:
+      "Les informations pour enregistrer le nom de domaine à votre nom (identité et adresse de l'entreprise), vos textes et vos photos si vous voulez remplacer ceux de la maquette, votre logo si vous en avez un, et un accès à votre fiche Google. Le tout par message, à votre rythme.",
+  },
+  {
+    question: "Comment demander une modification ?",
+    answer:
+      "Vous m'envoyez un message avec ce qu'il faut changer : un horaire, un tarif, une photo, une prestation. Je mets en ligne, en règle générale sous 48 heures ouvrées. C'est compris dans l'abonnement.",
+  },
+  {
+    question: "Comment résilier ?",
+    answer: `Par simple message écrit, sans frais, une fois passés les ${OFFER.commitmentMonths} premiers mois. La résiliation prend effet à la fin du mois déjà payé. Vous gardez votre nom de domaine et vous recevez les fichiers du site sous 30 jours.`,
+  },
+]
+
 const linkClasses =
   "font-semibold text-fg underline decoration-fg-subtle underline-offset-4 transition-colors hover:text-brand"
 
@@ -175,6 +201,33 @@ const CommanderPage = async ({ searchParams }: CommanderPageProps) => {
               </div>
             </section>
           )}
+
+          <section aria-labelledby="questions-heading" className="mt-10">
+            <h2
+              id="questions-heading"
+              className="font-display text-2xl font-bold tracking-tight"
+            >
+              Avant de commander
+            </h2>
+            <dl className="mt-5 divide-y divide-border border-y border-border">
+              {ORDER_QUESTIONS.map((item) => (
+                <div key={item.question} className="py-4">
+                  <dt className="font-semibold">{item.question}</dt>
+                  <dd className="mt-1.5 leading-relaxed text-fg-muted">
+                    {item.answer}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+            <p className="mt-4 text-sm text-fg-muted">
+              Le détail figure dans les{" "}
+              <Link href="/cgv" target="_blank" className={linkClasses}>
+                conditions générales de vente
+                <span className="sr-only"> (nouvelle fenêtre)</span>
+              </Link>
+              . Une autre question ? Écrivez-moi avant de payer.
+            </p>
+          </section>
         </div>
       </main>
       <Footer />

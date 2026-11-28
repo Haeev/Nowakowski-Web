@@ -3,7 +3,6 @@ import { buildOfferJsonLd } from "@/lib/schema"
 import { getEmail, siteConfig } from "@/lib/site-config"
 
 const SITE_URL = siteConfig.productionUrl
-const PHONE = siteConfig.contact.phoneRaw
 const EMAIL = getEmail()
 
 const buildJsonLd = () => ({
@@ -17,7 +16,6 @@ const buildJsonLd = () => ({
       description:
         siteConfig.description,
       url: SITE_URL,
-      telephone: PHONE,
       email: EMAIL,
       founder: { "@id": `${SITE_URL}/#loic` },
       address: {
@@ -57,7 +55,6 @@ const buildJsonLd = () => ({
         "Indépendant basé à Stiring-Wendel (Moselle), je conçois des sites rapides et accessibles pour les artisans de Moselle-Est.",
       url: `${SITE_URL}/about`,
       image: `${SITE_URL}/og-image.jpg`,
-      telephone: PHONE,
       email: EMAIL,
       address: {
         "@type": "PostalAddress",

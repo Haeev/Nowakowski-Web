@@ -6,7 +6,7 @@ import { ChevronRight, ExternalLink } from "lucide-react"
 import Footer from "@/components/layout/Footer"
 import Nav from "@/components/layout/Nav"
 import { Button } from "@/components/ui"
-import FloatingCallButton from "@/components/ui/FloatingCallButton"
+import FloatingContactButton from "@/components/ui/FloatingContactButton"
 import { WARDOGS, WARDOGS_PATH } from "@/lib/content/wardogs"
 import { SCHEMA_AUTHOR, SCHEMA_PUBLISHER, SCHEMA_SITE_URL } from "@/lib/schema"
 import { siteConfig } from "@/lib/site-config"
@@ -259,7 +259,7 @@ const WardogsCaseStudyPage = () => (
       </article>
     </main>
     <Footer />
-    <FloatingCallButton />
+    <FloatingContactButton />
   </>
 )
 

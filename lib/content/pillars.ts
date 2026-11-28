@@ -35,7 +35,7 @@ export const PILLARS: Pillar[] = [
     icon: MessageCircle,
     title: "Une seule personne",
     description:
-      "Vous m'écrivez, je réponds. Pas de standard, pas de commercial, pas de ticket.",
+      "Vous m'écrivez, je réponds par écrit sous 48 heures ouvrées. Pas de standard, pas de commercial, pas d'appel à caler.",
   },
 ]
 
@@ -45,7 +45,7 @@ export type Commitment = {
 }
 
 export const COMMITMENTS: Commitment[] = [
-  { title: "Joignable directement" },
+  { title: "Tout par écrit, sans appel" },
   { title: "Sans jargon inutile", accent: true },
   { title: "Aucune promesse de référencement" },
 ]

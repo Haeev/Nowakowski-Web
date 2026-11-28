@@ -57,14 +57,8 @@ const MentionsLegalesPage = () => (
                 Adresse : Stiring-Wendel, Moselle (57), France.
               </p>
               <p>
-                Téléphone :{" "}
-                <a
-                  href="tel:+33652769372"
-                  className="text-fg transition-colors hover:text-brand"
-                >
-                  06 52 76 93 72
-                </a>
-                .
+                Téléphone : <span className="text-fg">06 52 76 93 72</span>.
+                Les demandes sont traitées par écrit.
               </p>
               <p>
                 Email :{" "}
@@ -282,14 +276,7 @@ const MentionsLegalesPage = () => (
                 <ObfuscatedEmail
                   className="text-fg transition-colors hover:text-brand"
                   label="loïc[at]nowakowski-web.fr"
-                />{" "}
-                ou par téléphone au{" "}
-                <a
-                  href="tel:+33652769372"
-                  className="text-fg transition-colors hover:text-brand"
-                >
-                  06 52 76 93 72
-                </a>
+                />
                 .
               </p>
             </div>

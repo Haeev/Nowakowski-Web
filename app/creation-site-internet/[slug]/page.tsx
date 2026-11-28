@@ -3,7 +3,7 @@ import { notFound } from "next/navigation"
 
 import Nav from "@/components/layout/Nav"
 import Footer from "@/components/layout/Footer"
-import FloatingCallButton from "@/components/ui/FloatingCallButton"
+import FloatingContactButton from "@/components/ui/FloatingContactButton"
 import JsonLdScript from "@/components/seo/JsonLdScript"
 import LocalPageHero from "@/components/sections/local/LocalPageHero"
 import LocalIntro from "@/components/sections/local/LocalIntro"
@@ -118,7 +118,7 @@ const LocalPage = async ({ params }: PageProps) => {
 
   const contactIntro =
     page.contactIntro ??
-    `Décrivez votre projet à ${page.city}. Je reviens vers vous sous 24h.`
+    `Dites-moi votre métier à ${page.city}. Je prépare votre maquette et je vous réponds par écrit.`
 
   return (
     <>
@@ -136,7 +136,7 @@ const LocalPage = async ({ params }: PageProps) => {
         <Contact />
       </main>
       <Footer />
-      <FloatingCallButton />
+      <FloatingContactButton />
     </>
   )
 }

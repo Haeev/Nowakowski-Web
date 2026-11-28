@@ -115,7 +115,7 @@ export const LOCAL_PAGES: LocalPage[] = [
       {
         question: "Travaillez-vous uniquement avec des clients à Forbach ?",
         answer:
-          "Forbach est ma zone de chalandise directe, mais j'accompagne aussi des clients dans toute la Moselle-Est et au-delà. Les échanges se font à distance (visio, téléphone, WhatsApp), avec possibilité de rendez-vous sur place si besoin.",
+          "Forbach est ma zone de chalandise directe, mais j'accompagne aussi des clients dans toute la Moselle-Est et au-delà. Tout se fait à distance et par écrit : e-mail, formulaire ou WhatsApp.",
       },
       {
         question: "Mon site sera-t-il visible sur Google à Forbach ?",
@@ -239,7 +239,7 @@ export const LOCAL_PAGES: LocalPage[] = [
       heading: "Pourquoi choisir un créateur de sites local à Stiring-Wendel ?",
       paragraphs: [
         "Stiring-Wendel, aux portes de Forbach, abrite de nombreuses PME, artisans et commerces qui font vivre le quotidien du bassin frontalier. Quand vous cherchez un prestataire web, avoir quelqu'un à deux pas de chez vous change la donne : réactivité, compréhension du contexte local, possibilité de se voir en personne.",
-        "C'est ici que je suis installé. Je ne suis pas une agence parisienne déconnectée du terrain mosellan. Je travaille en direct avec chaque client, du premier appel à la mise en ligne, sans chef de projet ni sous-traitance.",
+        "C'est ici que je suis installé. Je ne suis pas une agence parisienne déconnectée du terrain mosellan. Je travaille en direct avec chaque client, du premier message à la mise en ligne, sans chef de projet ni sous-traitance.",
         "Un site vitrine bien construit donne à un habitant de Stiring-Wendel ou des communes voisines de quoi vous connaître et vous joindre en quelques secondes : ce que vous faites, où, et comment vous appeler.",
       ],
     },
@@ -270,7 +270,7 @@ export const LOCAL_PAGES: LocalPage[] = [
       {
         question: "Êtes-vous vraiment basé à Stiring-Wendel ?",
         answer:
-          "Oui, c'est mon adresse professionnelle et ma zone d'intervention principale. Vous pouvez me joindre par téléphone, WhatsApp ou email, et nous pouvons nous rencontrer sur place si le projet le nécessite.",
+          "Oui, c'est mon adresse professionnelle et ma zone d'intervention principale. Vous m'écrivez par e-mail, par le formulaire ou par WhatsApp, et je réponds par écrit.",
       },
       {
         question: "Quel est le prix d'un site vitrine à Stiring-Wendel ?",
@@ -349,7 +349,7 @@ export const LOCAL_PAGES: LocalPage[] = [
       {
         question: "Travaillez-vous avec des clients à Saint-Avold ?",
         answer:
-          "Oui, Saint-Avold fait partie de ma zone d'intervention en Moselle-Est. Les échanges se font principalement à distance, avec possibilité de rendez-vous si nécessaire.",
+          "Oui, Saint-Avold fait partie de ma zone d'intervention en Moselle-Est. Tout se fait à distance et par écrit.",
       },
       {
         question: "Que comprend l'abonnement mensuel ?",
@@ -425,7 +425,7 @@ export const LOCAL_PAGES: LocalPage[] = [
       {
         question: "Intervenez-vous à Metz depuis la Moselle-Est ?",
         answer:
-          "Oui, Metz fait partie de ma zone d'intervention. Les échanges se font à distance (visio, téléphone, WhatsApp) avec possibilité de rendez-vous sur place si le projet le nécessite.",
+          "Oui, Metz fait partie de ma zone d'intervention. Tout se fait à distance et par écrit : e-mail, formulaire ou WhatsApp.",
       },
       {
         question: "Combien de temps pour mettre mon site en ligne ?",

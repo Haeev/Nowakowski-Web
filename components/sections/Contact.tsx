@@ -1,10 +1,10 @@
 "use client"
 
 import { type FormEvent, useState } from "react"
-import { Mail, Phone, MapPin, ArrowRight, CheckCircle2 } from "lucide-react"
+import { Mail, MapPin, ArrowRight, CheckCircle2 } from "lucide-react"
 import { AnimatedSection, AnimatedItem, fadeUp } from "../ui/animations"
 import ObfuscatedEmail from "../ui/ObfuscatedEmail"
-import { getTelHref, siteConfig } from "@/lib/site-config"
+import { siteConfig } from "@/lib/site-config"
 import { Container, Section, SectionHeading, WhatsAppButton } from "../ui"
 
 type SubmitStatus = "idle" | "loading" | "success" | "error"
@@ -71,7 +71,7 @@ const Contact = () => {
           </AnimatedItem>
           <AnimatedItem variants={fadeUp}>
             <p className="mx-auto mt-6 max-w-xl text-lg text-fg-muted">
-              Dites-moi votre métier et votre ville. Je prépare votre maquette et je vous l&apos;envoie, sans engagement.
+              Dites-moi votre métier et votre ville. Je prépare votre maquette et je vous l&apos;envoie, sans engagement. Tout se passe par écrit, sans appel.
             </p>
           </AnimatedItem>
         </AnimatedSection>
@@ -113,7 +113,7 @@ const Contact = () => {
                 htmlFor="contact-contact"
                 className="mb-2 block text-sm font-semibold"
               >
-                Téléphone ou email
+                E-mail ou numéro WhatsApp
               </label>
               <input
                 id="contact-contact"
@@ -125,7 +125,7 @@ const Contact = () => {
                 maxLength={200}
                 value={contact}
                 onChange={(event) => setContact(event.target.value)}
-                placeholder="06 12 34 56 78 ou vous@exemple.fr"
+                placeholder="vous@exemple.fr"
                 disabled={isLoading}
                 className={inputClasses}
               />
@@ -163,7 +163,7 @@ const Contact = () => {
               {isSuccess ? (
                 <>
                   <CheckCircle2 className="h-4 w-4" aria-hidden />
-                  Merci, je reviens vers vous sous 24h
+                  Merci, je vous réponds par écrit
                 </>
               ) : isLoading ? (
                 <>Envoi…</>
@@ -185,7 +185,7 @@ const Contact = () => {
             >
               {isSuccess && (
                 <p className="text-center text-fg-muted">
-                  Merci, je reviens vers vous sous 24h.
+                  Merci. Je vous réponds par écrit sous 48 heures ouvrées.
                 </p>
               )}
               {isError && (
@@ -227,14 +227,6 @@ const Contact = () => {
                 <Mail className="h-4 w-4 text-brand" aria-hidden />
                 <ObfuscatedEmail className="text-fg-muted transition-colors hover:text-brand" />
               </span>
-            </li>
-            <li>
-              <a href={getTelHref()} className="inline-flex">
-                <span className="inline-flex items-center gap-2 text-sm text-fg-muted transition-colors hover:text-brand">
-                  <Phone className="h-4 w-4 text-brand" aria-hidden />
-                  {siteConfig.contact.phoneDisplay}
-                </span>
-              </a>
             </li>
             <li>
               <span className="inline-flex items-center gap-2 text-sm text-fg-muted">

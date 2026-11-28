@@ -98,15 +98,6 @@ const AccessibilitePage = () => (
                   loic@nowakowski-web.fr
                 </a>
               </li>
-              <li>
-                Téléphone :{" "}
-                <a
-                  href="tel:+33652769372"
-                  className="text-fg underline decoration-fg-subtle underline-offset-4 transition-colors hover:text-brand hover:decoration-brand"
-                >
-                  06 52 76 93 72
-                </a>
-              </li>
             </ul>
           </section>
 

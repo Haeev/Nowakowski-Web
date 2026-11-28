@@ -50,7 +50,7 @@ const WhatsAppButton = ({
   variant = "primary",
   size = "lg",
   className,
-  children = "Discuter sur WhatsApp",
+  children = "Écrire sur WhatsApp",
   ariaLabel,
   message,
 }: WhatsAppButtonProps) => {
@@ -60,7 +60,7 @@ const WhatsAppButton = ({
         href={getWhatsAppHref(message)}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label={ariaLabel ?? "Discuter sur WhatsApp"}
+        aria-label={ariaLabel ?? "Écrire sur WhatsApp"}
         className={cn(baseClasses, variantClasses.icon, className)}
       >
         <WhatsAppLogo className="h-5 w-5" />

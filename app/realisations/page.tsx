@@ -3,7 +3,7 @@ import type { Metadata } from "next"
 import Footer from "@/components/layout/Footer"
 import Nav from "@/components/layout/Nav"
 import Realisations from "@/components/sections/Realisations"
-import FloatingCallButton from "@/components/ui/FloatingCallButton"
+import FloatingContactButton from "@/components/ui/FloatingContactButton"
 import { siteConfig } from "@/lib/site-config"
 
 export const metadata: Metadata = {
@@ -21,7 +21,7 @@ const RealisationsPage = () => (
       <Realisations />
     </main>
     <Footer />
-    <FloatingCallButton />
+    <FloatingContactButton />
   </>
 )
 

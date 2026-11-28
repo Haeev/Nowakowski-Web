@@ -65,16 +65,6 @@ const PolitiqueConfidentialitePage = () => (
                 .
               </p>
               <p>
-                Téléphone :{" "}
-                <a
-                  href="tel:+33652769372"
-                  className="text-fg transition-colors hover:text-brand"
-                >
-                  06 52 76 93 72
-                </a>
-                .
-              </p>
-              <p>
                 Compte tenu de la taille de la structure, aucun Délégué à la
                 Protection des Données (DPO) n&apos;a été désigné : Loïc
                 Nowakowski est votre point de contact unique pour toute

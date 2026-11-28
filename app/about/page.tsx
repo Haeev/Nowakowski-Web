@@ -13,7 +13,7 @@ import { siteConfig } from "@/lib/site-config"
 
 import Nav from "@/components/layout/Nav"
 import Footer from "@/components/layout/Footer"
-import FloatingCallButton from "@/components/ui/FloatingCallButton"
+import FloatingContactButton from "@/components/ui/FloatingContactButton"
 import SectionLabel from "@/components/ui/SectionLabel"
 import {
   AnimatedSection,
@@ -362,7 +362,7 @@ const AboutPage = () => (
             </AnimatedItem>
             <AnimatedItem variants={fadeUp}>
               <p className="mt-4 max-w-2xl text-base leading-relaxed text-fg-muted md:text-lg">
-                Le plus simple, c'est de m'en parler. Je réponds sous 24h,
+                Le plus simple, c'est de m'écrire. Je réponds sous 48 heures ouvrées,
                 sans engagement, sans jargon.
               </p>
             </AnimatedItem>
@@ -388,7 +388,7 @@ const AboutPage = () => (
       </section>
     </main>
     <Footer />
-    <FloatingCallButton />
+    <FloatingContactButton />
   </>
 )
 

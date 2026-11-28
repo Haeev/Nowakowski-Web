@@ -6,7 +6,6 @@ import Nav from "@/components/layout/Nav"
 import Footer from "@/components/layout/Footer"
 import ObfuscatedEmail from "@/components/ui/ObfuscatedEmail"
 import { OFFER, OFFER_INCLUSIONS } from "@/lib/content/offer"
-import { getTelHref, siteConfig } from "@/lib/site-config"
 
 export const metadata: Metadata = {
   title: "Conditions Générales de Vente",
@@ -106,6 +105,12 @@ const SECTIONS: CgvSection[] = [
           version, sont enregistrées avec la commande. La commande est ferme
           et définitive à la validation du paiement.
         </p>
+        <p>
+          La vente se fait entièrement en ligne. Aucun appel téléphonique ni
+          rendez-vous n&apos;est nécessaire : tous les échanges entre le Client
+          et le Prestataire se font par écrit (e-mail, formulaire du site ou
+          messagerie WhatsApp).
+        </p>
       </>
     ),
   },
@@ -201,8 +206,9 @@ const SECTIONS: CgvSection[] = [
         <p>
           Pendant l&apos;abonnement, le Client demande ses modifications de
           contenu (textes, horaires, tarifs, photographies, prestations) par
-          simple message. Le Prestataire les met en ligne dans un délai
-          raisonnable, en règle générale sous 48 heures ouvrées.
+          simple message écrit (e-mail, formulaire du site ou WhatsApp). Le
+          Prestataire les met en ligne dans un délai raisonnable, en règle
+          générale sous 48 heures ouvrées.
         </p>
         <p>
           La maintenance comprend l&apos;hébergement, les sauvegardes, les
@@ -230,8 +236,13 @@ const SECTIONS: CgvSection[] = [
     content: (
       <>
         <p>
-          Le Client fournit des informations exactes et transmet, dans des
-          délais raisonnables, les éléments utiles à la réalisation du site.
+          Après la commande, le Client transmet par écrit : les informations
+          nécessaires à l&apos;enregistrement du nom de domaine (identité et
+          adresse de l&apos;entreprise), ses textes et photographies s&apos;il
+          souhaite remplacer ceux de la maquette, son logo s&apos;il en a un,
+          et un accès à sa fiche d&apos;établissement Google pour sa remise au
+          propre. Il fournit des informations exactes, dans des délais
+          raisonnables.
         </p>
         <p>
           Le Client garantit qu&apos;il dispose des droits d&apos;exploitation
@@ -359,18 +370,11 @@ const SECTIONS: CgvSection[] = [
     title: "Contact",
     content: (
       <p>
-        Pour toute question relative aux présentes CGV :{" "}
+        Pour toute question relative aux présentes CGV, par écrit :{" "}
         <ObfuscatedEmail
           className="text-fg transition-colors hover:text-brand"
           label="loïc[at]nowakowski-web.fr"
-        />{" "}
-        ou{" "}
-        <a
-          href={getTelHref()}
-          className="text-fg transition-colors hover:text-brand"
-        >
-          {siteConfig.contact.phoneDisplay}
-        </a>
+        />
         .
       </p>
     ),

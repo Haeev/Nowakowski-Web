@@ -11,7 +11,7 @@
 - Fiche Google remise au propre
 - Version allemande incluse
 - Site exportable : le client garde ses fichiers et son nom de domaine s'il part
-- Commande et paiement en ligne, par carte
+- Commande et paiement en ligne, par carte, sans appel ni rendez-vous : tous les échanges se font par écrit
 
 ## Ce que l'offre ne comprend pas
 - Aucune adresse e-mail hébergée
@@ -38,5 +38,5 @@ Forbach, Stiring-Wendel, Sarreguemines, Saint-Avold, Metz, Moselle-Est (57), Fra
 
 ## Contact
 - Email : loic@nowakowski-web.fr
-- Téléphone : 06 52 76 93 72
+- WhatsApp (messages écrits) : lien sur le site
 - Formulaire : https://nowakowski-web.fr/#contact
