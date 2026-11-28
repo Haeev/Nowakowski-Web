@@ -65,7 +65,7 @@ const Footer = () => (
               LinkedIn
               <span className="sr-only">
                 {" "}
-                — profil de {siteConfig.founder.fullName}, nouvel onglet
+                , profil de {siteConfig.founder.fullName}, nouvel onglet
               </span>
             </a>
           </p>
@@ -92,11 +92,11 @@ const Footer = () => (
           ))}
         </nav>
         <p className="mt-6 text-center text-xs text-fg-subtle">
-          <span aria-hidden>🇫🇷</span> Domaine et emails en France ·
-          Infrastructure européenne · Conforme RGPD &amp; RGAA
+          Nom de domaine à votre nom · Hébergement en Europe · Site
+          exportable
         </p>
         <p className="mt-3 text-center text-xs text-fg-subtle">
-          Création de sites web pour artisans et PME ·{" "}
+          Sites web pour artisans en Moselle ·{" "}
           {FOOTER_LOCAL_LINKS.map((link, index) => (
             <span key={link.href}>
               {index > 0 && " · "}

@@ -301,6 +301,20 @@ const PolitiqueConfidentialitePage = () => (
                 </li>
                 <li>
                   <span className="font-semibold text-fg">
+                    Stripe Payments Europe, Limited
+                  </span>
+                  {" "}(Dublin, Irlande), paiement en ligne des commandes.
+                  Lorsque vous commandez, vos coordonnées de facturation et
+                  vos données de carte sont saisies sur une page hébergée par
+                  Stripe : elles ne transitent pas par ce site et je n&apos;y
+                  ai pas accès. La date d&apos;acceptation des conditions
+                  générales de vente et la référence de votre maquette sont
+                  jointes à la commande. Stripe peut transférer des données
+                  hors de l&apos;Union européenne dans le cadre de ses propres
+                  garanties contractuelles.
+                </li>
+                <li>
+                  <span className="font-semibold text-fg">
                     Plausible Analytics
                   </span>
                   , mesure d&apos;audience anonyme, données hébergées
@@ -321,9 +335,10 @@ const PolitiqueConfidentialitePage = () => (
               <p>
                 Les données hébergées en Union européenne (Plausible, Vercel,
                 Resend) ne font l&apos;objet d&apos;aucun transfert hors UE.
-                Seuls les services Google peuvent impliquer un transfert vers
-                les États-Unis, soumis à votre consentement préalable pour
-                les cookies de mesure.
+                Les services Google peuvent impliquer un transfert vers les
+                États-Unis, soumis à votre consentement préalable pour les
+                cookies de mesure. Stripe n&apos;intervient que si vous passez
+                commande.
               </p>
             </div>
           </section>

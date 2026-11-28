@@ -58,20 +58,20 @@ const Contact = () => {
   return (
     <Section
       id="contact"
-      className="grain-overlay bg-white dark:bg-[#0D0D0D]"
+      className="bg-bg"
     >
       <Container>
         <AnimatedSection className="mx-auto max-w-3xl text-center">
           <AnimatedItem variants={fadeUp}>
             <SectionHeading size="large">
-              On travaille
+              Demandez
               <br />
-              ensemble ?
+              votre maquette.
             </SectionHeading>
           </AnimatedItem>
           <AnimatedItem variants={fadeUp}>
             <p className="mx-auto mt-6 max-w-xl text-lg text-fg-muted">
-              Décrivez votre projet. Je reviens vers vous sous 24h.
+              Dites-moi votre métier et votre ville. Je prépare votre maquette et je vous l&apos;envoie, sans engagement.
             </p>
           </AnimatedItem>
         </AnimatedSection>

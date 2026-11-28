@@ -1,3 +1,5 @@
+import { OFFER, OFFER_LABELS } from "./offer"
+
 export type FaqItem = {
   question: string
   answer: string
@@ -5,81 +7,68 @@ export type FaqItem = {
 
 export const FAQ_ITEMS: FaqItem[] = [
   {
-    question: "Combien coûte un site web pour artisan à Forbach ?",
-    answer:
-      "La création d'un site vitrine professionnel pour artisan ou PME démarre à partir de 1 000€. Le tarif exact dépend de vos besoins spécifiques (complexité, personnalisation). Contactez-moi pour un devis gratuit sous 24h.",
+    question: "Combien coûte un site web pour artisan en Moselle ?",
+    answer: `${OFFER_LABELS.priceLine}. Ce prix comprend un site de ${OFFER.pageCount} pages, le nom de domaine à votre nom, l'hébergement, la maintenance, les modifications par simple message, la remise au propre de votre fiche Google et une version allemande. TVA non applicable, art. 293 B du CGI.`,
   },
   {
-    question: "En combien de temps mon site web sera-t-il livré ?",
+    question: "Pourquoi le site est-il déjà fait avant que je commande ?",
     answer:
-      "Sous 2 semaines en moyenne après validation du devis. Le délai dépend surtout de votre disponibilité pour me transmettre vos textes et photos, pas de la mienne.",
+      "Parce qu'un site se juge en le regardant. Je prépare une maquette à partir de ce que votre entreprise affiche déjà publiquement (nom, métier, ville), sans votre logo ni vos photos. Vous la regardez. Si elle vous convient, vous commandez. Sinon, vous ne me devez rien.",
   },
   {
-    question: "Proposez-vous l'hébergement et la maintenance du site ?",
-    answer:
-      "Oui. Je propose trois formules d'abonnement mensuel : Présence à 29€ TTC/mois, Visibilité à 69€ TTC/mois avec 1 article SEO inclus, et Croissance à 179€ TTC/mois avec 4 articles SEO et publication via WhatsApp à partir des infos que vous m'envoyez.",
+    question: "Suis-je engagé longtemps ?",
+    answer: `Non. L'engagement est de ${OFFER.commitmentMonths} mois au plus. Ensuite vous arrêtez quand vous voulez, par simple message, sans frais. Vous gardez votre nom de domaine et vous recevez tous les fichiers du site.`,
   },
   {
-    question: "Mon site est-il rapide et performant ?",
-    answer:
-      "Oui. Construction sur Next.js (utilisé par OpenAI, Loom, Notion) et Vercel, infrastructure hébergée en Europe (Francfort). Concrètement : pages qui s'ouvrent en moins d'1 seconde, score Google PageSpeed 95+/100, disponibilité 99.9%+. Pas de WordPress = pas de plugins à maintenir, pas de surface d'attaque liée aux CMS grand public.",
+    question: "Comment se passent la commande et le paiement ?",
+    answer: `Tout se fait en ligne, depuis le bouton Commander de votre maquette. Vous lisez les conditions générales de vente, vous les acceptez, puis vous payez par carte sur une page sécurisée Stripe : ${OFFER.setupPrice} € à la commande, puis ${OFFER.monthlyPrice} € par mois à partir du mois suivant.`,
   },
   {
-    question: "Les adresses email professionnelles sont-elles incluses ?",
-    answer:
-      "Oui. Chaque abonnement inclut des adresses email professionnelles @votredomaine.fr : 2 avec Présence, 3 avec Visibilité, 5 avec Croissance. Adresses supplémentaires : 5€/mois par adresse.",
+    question: "En combien de temps le site est-il en ligne ?",
+    answer: `Sous ${OFFER.goLiveDays} jours après la commande. Vos textes et vos photos s'ajoutent ensuite par simple message, au fur et à mesure.`,
   },
   {
-    question: "Intervenez-vous uniquement à Forbach ou dans toute la Moselle ?",
+    question: "Le nom de domaine est-il vraiment à moi ?",
     answer:
-      "J'interviens dans toute la Moselle et le Grand Est : Forbach, Sarreguemines, Metz, Saint-Avold, Stiring-Wendel et les alentours. Tout se fait à distance, donc la localisation n'est pas un frein.",
+      "Oui. Il est enregistré à votre nom, avec vos coordonnées. Si vous arrêtez l'abonnement, vous le gardez et vous pouvez le confier à qui vous voulez.",
   },
   {
-    question: "Que se passe-t-il si j'arrête mon abonnement ?",
+    question: "Les adresses e-mail sont-elles incluses ?",
     answer:
-      "Vous pouvez résilier à tout moment par email ou WhatsApp. La résiliation prend effet à la fin du cycle de facturation suivant le mois en cours. Aucun engagement de durée, aucun frais de résiliation. Vous repartez avec tout : nom de domaine, code source, contenus, accès. Aucun verrouillage, c'est votre site, vous en restez propriétaire à 100%.",
-  },
-  {
-    question: "Êtes-vous remboursable si le site ne me convient pas ?",
-    answer:
-      "Oui. Pour la prestation de création, vous bénéficiez d'une garantie satisfait ou remboursé de 30 jours après la livraison. Si le résultat ne correspond pas à vos attentes initiales (cahier des charges convenu), je modifie sans frais supplémentaires jusqu'à ce que ça vous convienne, ou je vous rembourse intégralement le montant versé pour la création. La garantie ne couvre pas les frais d'abonnement déjà consommés (hébergement, nom de domaine) ni les demandes hors devis initial.",
+      "Non, et c'est voulu. Une boîte e-mail en panne bloque vos devis et vos clients : je préfère ne pas vous faire dépendre de moi pour ça. Vous gardez votre adresse actuelle, et le formulaire du site y envoie les demandes.",
   },
   {
     question: "Puis-je modifier mon site moi-même ?",
     answer:
-      "Pas besoin, et c'est voulu. Vous m'envoyez un WhatsApp ou un email avec ce que vous voulez changer (un tarif, un horaire, une photo, un nouveau service), c'est en ligne dans la journée. Inclus dans toutes les formules. Pas de risque de casser quelque chose, pas d'interface compliquée à apprendre. Vous restez concentré sur votre métier.",
+      "Pas besoin. Vous m'envoyez un message avec ce que vous voulez changer (un tarif, un horaire, une photo, une prestation) et je le mets en ligne. C'est compris dans l'abonnement. Pas d'interface à apprendre, pas de risque de casser quelque chose.",
   },
   {
-    question:
-      "Comment fonctionne la publication d'articles SEO de la formule Croissance ?",
+    question: "Mon site sera-t-il premier sur Google ?",
     answer:
-      "Vous m'envoyez des photos d'un chantier récent et quelques infos par WhatsApp (ce que vous avez fait, où, pour qui le cas échéant). Je rédige et publie un article SEO complet optimisé pour Google. Pas d'idée d'article ? Je publie des articles optimisés liés à votre secteur d'activité, sans rien vous demander. 4 articles par mois inclus.",
+      "Je ne le promets pas, et je vous conseille de vous méfier de ceux qui le promettent. Ce que je livre se vérifie : un site rapide, lisible sur téléphone, avec des titres et des informations propres, et une fiche Google à jour. Vous pouvez mesurer la vitesse et l'accessibilité vous-même avec l'outil d'audit gratuit de ce site.",
   },
   {
-    question: "Est-ce que mon site sera visible sur Google Maps ?",
+    question: "À quoi sert la version allemande ?",
     answer:
-      "Google Maps dépend de votre fiche Google Business Profile, distincte du site. Je vous accompagne pour la créer ou l'optimiser : c'est gratuit et c'est souvent la première chose que vos clients verront en vous cherchant localement.",
+      "En Moselle-Est, une partie de vos clients habite de l'autre côté de la frontière. Le site existe en français et en allemand, sans supplément, pour qu'un client sarrois comprenne ce que vous faites et comment vous joindre.",
   },
   {
-    question:
-      "Faut-il fournir des photos ou des textes avant de commencer ?",
+    question: "Qu'est-ce que la remise au propre de la fiche Google ?",
     answer:
-      "Non, ce n'est pas bloquant. Je peux démarrer avec des contenus provisoires et intégrer vos photos et textes au fur et à mesure. Si vous n'avez pas de photos professionnelles, je vous conseille des solutions simples et économiques pour en avoir rapidement.",
+      "Votre fiche d'établissement Google est souvent la première chose qu'un client voit. Je vérifie et corrige avec vous les horaires, le téléphone, les catégories, la zone d'intervention et le lien vers le site. La fiche reste la vôtre, sur votre compte.",
   },
   {
-    question:
-      "Quelle est la différence entre votre offre et un site Wix ou WordPress ?",
-    answer:
-      "Wix et WordPress sont des outils que vous gérez seul : conception, hébergement, mises à jour, sécurité, SEO, tout repose sur vous. Avec Nowakowski Web, vous avez un site sur-mesure livré clé en main, optimisé pour Google dès le départ, et quelqu'un de joignable si quelque chose ne va pas. Vous vous concentrez sur votre métier, je m'occupe du reste.",
+    question: "Que se passe-t-il si j'arrête ?",
+    answer: `Après les ${OFFER.commitmentMonths} premiers mois, vous résiliez par simple message, sans frais. Vous recevez les fichiers de votre site et vous conservez votre nom de domaine. Rien n'est retenu.`,
   },
   {
-    question: "Faites-vous des refontes de sites existants ?",
+    question: "Intervenez-vous uniquement à Forbach ?",
     answer:
-      "Je fais des refontes uniquement pour les sites que j'ai créés (clients existants), avec un tarif réduit. Pour un site fait par quelqu'un d'autre, je repars de zéro plutôt que de modifier l'existant : c'est plus rapide, plus propre, et ça évite de traîner les défauts techniques d'un ancien site.",
+      "Je travaille surtout en Moselle-Est : Forbach, Stiring-Wendel, Sarreguemines, Saint-Avold, et jusqu'à Metz. Tout se fait à distance, par message ou par téléphone.",
   },
   {
-    question: "Mon site sera-t-il conforme RGPD et RGAA ?",
+    question: "Et si j'ai besoin de plus qu'un site de cinq pages ?",
     answer:
-      "Oui. RGPD : vos visiteurs sont protégés (mentions légales, politique de confidentialité, gestion des cookies). Vous évitez les amendes en cas de contrôle. RGAA (accessibilité) : votre site est utilisable par les personnes malvoyantes, à mobilité réduite ou utilisant un lecteur d'écran. Bon pour vos clients, bon pour Google, et image responsable.",
+      "Une boutique en ligne, une prise de rendez-vous, un espace client : c'est possible, sur devis, après discussion. L'offre à prix fixe couvre le site vitrine.",
   },
 ]

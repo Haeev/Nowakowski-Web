@@ -63,7 +63,7 @@ const AuditGratuitPage = async ({ searchParams }: AuditGratuitPageProps) => {
     <>
       <Nav />
       <main id="main-content">
-        <section className="grain-overlay border-b border-border bg-white pb-10 pt-28 dark:bg-[#0D0D0D] md:pb-14 md:pt-32">
+        <section className="border-b border-border bg-bg pb-10 pt-28 md:pb-14 md:pt-32">
           <div className="container">
             <div className="mx-auto max-w-3xl text-center">
               <p className="text-xs font-semibold uppercase tracking-wider text-brand">

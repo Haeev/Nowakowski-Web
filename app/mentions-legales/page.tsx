@@ -79,7 +79,7 @@ const MentionsLegalesPage = () => (
                 <span className="text-fg">992 888 347 000 18</span>.
               </p>
               <p>
-                RCS / RM : Non applicable — activité libérale non
+                RCS / RM : Non applicable, activité libérale non
                 réglementée, immatriculée au Registre National des
                 Entreprises (RNE).
               </p>
@@ -139,6 +139,14 @@ const MentionsLegalesPage = () => (
                 59100 Roubaix, France
                 <br />
                 RCS Lille Métropole 424 761 419
+              </p>
+
+              <p className="pt-2">Paiement en ligne des commandes :</p>
+              <p>
+                <span className="font-semibold text-fg">
+                  Stripe Payments Europe, Limited
+                </span>
+                , 1 Grand Canal Street Lower, Grand Canal Dock, Dublin, Irlande.
               </p>
 
               <p className="pt-2">Service d&apos;envoi d&apos;emails :</p>

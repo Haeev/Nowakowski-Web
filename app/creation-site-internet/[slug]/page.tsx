@@ -12,7 +12,7 @@ import LocalPricingTeaser from "@/components/sections/local/LocalPricingTeaser"
 import LocalFaq from "@/components/sections/local/LocalFaq"
 import LocalCityLinks from "@/components/sections/local/LocalCityLinks"
 import LocalContactIntro from "@/components/sections/local/LocalContactIntro"
-import WhyNowakowski from "@/components/sections/WhyNowakowski"
+import Services from "@/components/sections/Services"
 import Processus from "@/components/sections/Processus"
 import Realisations from "@/components/sections/Realisations"
 import Contact from "@/components/sections/Contact"
@@ -95,11 +95,9 @@ const renderSection = (section: LocalPageSection, page: LocalPage) => {
     case "pricing":
       return <LocalPricingTeaser key="pricing" city={page.city} />
     case "trust":
-      return <WhyNowakowski key="trust" />
+      return <Services key="trust" />
     case "realisations":
-      return page.realisationVille ? (
-        <Realisations key="realisations" ville={page.realisationVille} />
-      ) : null
+      return <Realisations key="realisations" ville={page.realisationVille} />
     case "process":
       return <Processus key="process" />
     case "faq":

@@ -188,7 +188,7 @@ const BlogPage = async () => {
                 Un projet de site en Moselle-Est ?
               </h2>
               <p className="mt-4 text-fg-muted">
-                Pages dédiées par ville, tarifs transparents et devis gratuit
+                Pages dédiées par ville, même offre et même prix
                 sous 24h pour artisans et PME de la région.
               </p>
               <Link

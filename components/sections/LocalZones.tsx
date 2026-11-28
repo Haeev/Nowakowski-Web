@@ -32,8 +32,8 @@ const LocalZones = () => {
           </AnimatedItem>
           <AnimatedItem variants={fadeUp}>
             <p className="mt-6 text-lg text-fg-muted">
-              Pages dédiées par ville pour les artisans et PME de la région :
-              contenu local, tarifs transparents et devis gratuit sous 24h.
+              Une page par ville pour les artisans de la région : même offre,
+              même prix, et une maquette préparée pour votre métier.
             </p>
           </AnimatedItem>
         </AnimatedSection>

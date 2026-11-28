@@ -266,7 +266,7 @@ const AboutPage = () => (
                     </h2>
                     <p className="mt-3 text-base leading-relaxed text-fg-muted">
                       Pour les échanges B2B ou une première prise de contact en
-                      dehors du site — mon parcours, mes projets et mes
+                      dehors du site : mon parcours, mes projets et mes
                       actualités sont sur LinkedIn.
                     </p>
                   </div>
