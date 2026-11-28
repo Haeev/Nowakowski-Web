@@ -13,6 +13,39 @@ const securityHeaders = [
   },
 ]
 
+// Articles de blog fusionnés : liste transmise par la session seo le 28/11/2026.
+// À mettre en ligne AVANT de dépublier les articles dans Sanity.
+const BLOG_REDIRECTS = [
+  ["prix-site-vitrine-artisan-moselle", "/blog/combien-coute-un-site-internet"],
+  ["site-internet-pas-cher", "/blog/combien-coute-un-site-internet"],
+  ["maintenance-site-internet-artisan-moselle", "/blog/combien-coute-un-site-internet"],
+  ["refonte-site-internet-artisan-quand", "/blog/refonte-site-internet-prix"],
+  ["site-one-page-artisan-moselle", "/blog/qu-est-ce-qu-un-site-vitrine"],
+  ["combien-de-pages-site-artisan-moselle", "/blog/qu-est-ce-qu-un-site-vitrine"],
+  ["site-internet-chauffagiste-moselle", "/blog/site-internet-plombier"],
+  ["erreurs-referencement-local-artisan-moselle", "/blog/referencement-local-artisan-moselle"],
+  ["combien-de-temps-referencement-google-artisan-moselle", "/blog/referencement-local-artisan-moselle"],
+  ["zone-intervention-communes-site-artisan-moselle", "/blog/referencement-local-artisan-moselle"],
+  ["un-site-plusieurs-communes-artisan-moselle", "/blog/referencement-local-artisan-moselle"],
+  ["google-search-console-artisan-moselle", "/blog/referencement-local-artisan-moselle"],
+  ["visibilite-chatgpt-ia-artisan-moselle", "/blog/referencement-local-artisan-moselle"],
+  ["avis-google-artisan-moselle", "/blog/fiche-google-business-artisan-forbach-moselle"],
+  ["repondre-avis-negatif-google-artisan-moselle", "/blog/fiche-google-business-artisan-forbach-moselle"],
+  ["bouche-a-oreille-numerique-artisan-moselle", "/blog/fiche-google-business-artisan-forbach-moselle"],
+  ["creation-site-internet-metz", "/creation-site-internet-metz"],
+  ["creation-site-internet-thionville", "/creation-site-internet-metz"],
+]
+
+// Cinq articles par métier du bâtiment : à retirer de cette liste si Loïc
+// choisit de les garder (décision 2 du rapport seo, option B).
+const BLOG_TRADE_REDIRECTS = [
+  "site-internet-couvreur-moselle",
+  "site-internet-macon-moselle",
+  "site-internet-menuisier-moselle",
+  "site-internet-peintre-moselle",
+  "site-internet-carreleur-moselle",
+].map((slug) => [slug, "/blog/site-web-artisan-moselle-2026"])
+
 const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
@@ -43,6 +76,13 @@ const nextConfig = {
         destination: "/blog/combien-coute-un-site-internet",
         permanent: true,
       },
+      ...[...BLOG_REDIRECTS, ...BLOG_TRADE_REDIRECTS].map(
+        ([slug, destination]) => ({
+          source: `/blog/${slug}`,
+          destination,
+          permanent: true,
+        }),
+      ),
     ]
   },
   images: {
