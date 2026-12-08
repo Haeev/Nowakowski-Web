@@ -57,14 +57,8 @@ const MentionsLegalesPage = () => (
                 Adresse : Stiring-Wendel, Moselle (57), France.
               </p>
               <p>
-                Téléphone :{" "}
-                <a
-                  href="tel:+33652769372"
-                  className="text-fg transition-colors hover:text-brand"
-                >
-                  06 52 76 93 72
-                </a>
-                .
+                Téléphone : <span className="text-fg">06 52 76 93 72</span>.
+                Les demandes sont traitées par écrit.
               </p>
               <p>
                 Email :{" "}
@@ -79,7 +73,7 @@ const MentionsLegalesPage = () => (
                 <span className="text-fg">992 888 347 000 18</span>.
               </p>
               <p>
-                RCS / RM : Non applicable — activité libérale non
+                RCS / RM : Non applicable, activité libérale non
                 réglementée, immatriculée au Registre National des
                 Entreprises (RNE).
               </p>
@@ -139,6 +133,14 @@ const MentionsLegalesPage = () => (
                 59100 Roubaix, France
                 <br />
                 RCS Lille Métropole 424 761 419
+              </p>
+
+              <p className="pt-2">Paiement en ligne des commandes :</p>
+              <p>
+                <span className="font-semibold text-fg">
+                  Stripe Payments Europe, Limited
+                </span>
+                , 1 Grand Canal Street Lower, Grand Canal Dock, Dublin, Irlande.
               </p>
 
               <p className="pt-2">Service d&apos;envoi d&apos;emails :</p>
@@ -274,14 +276,7 @@ const MentionsLegalesPage = () => (
                 <ObfuscatedEmail
                   className="text-fg transition-colors hover:text-brand"
                   label="loïc[at]nowakowski-web.fr"
-                />{" "}
-                ou par téléphone au{" "}
-                <a
-                  href="tel:+33652769372"
-                  className="text-fg transition-colors hover:text-brand"
-                >
-                  06 52 76 93 72
-                </a>
+                />
                 .
               </p>
             </div>
@@ -290,7 +285,7 @@ const MentionsLegalesPage = () => (
 
         <footer className="mt-16 border-t border-border pt-8">
           <p className="text-sm text-fg-subtle">
-            Dernière mise à jour : juin 2026.
+            Dernière mise à jour : décembre 2026.
           </p>
         </footer>
       </div>

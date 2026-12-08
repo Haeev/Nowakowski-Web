@@ -6,19 +6,22 @@ import { ArrowLeft, ChevronRight, ExternalLink } from "lucide-react"
 
 import Nav from "@/components/layout/Nav"
 import Footer from "@/components/layout/Footer"
-import FloatingCallButton from "@/components/ui/FloatingCallButton"
+import FloatingContactButton from "@/components/ui/FloatingContactButton"
 import { getAllRealisations, getRealisationBySlug } from "@/lib/realisations"
 import { siteConfig } from "@/lib/site-config"
 
 type PageProps = {
-  params: { slug: string }
+  params: Promise<{ slug: string }>
 }
 
 export const generateStaticParams = () =>
   getAllRealisations().map((realisation) => ({ slug: realisation.slug }))
 
-export const generateMetadata = ({ params }: PageProps): Metadata => {
-  const realisation = getRealisationBySlug(params.slug)
+export const generateMetadata = async ({
+  params,
+}: PageProps): Promise<Metadata> => {
+  const { slug } = await params
+  const realisation = getRealisationBySlug(slug)
   if (!realisation) {
     return {
       title: "Réalisation introuvable",
@@ -29,7 +32,7 @@ export const generateMetadata = ({ params }: PageProps): Metadata => {
   const url = `https://nowakowski-web.fr/realisations/${realisation.slug}`
 
   return {
-    title: `${realisation.title} : étude de cas`,
+    title: `${realisation.title} : site de démonstration`,
     description: realisation.description,
     alternates: { canonical: url },
     openGraph: {
@@ -51,8 +54,9 @@ const formatDate = (iso: string) =>
     year: "numeric",
   })
 
-const RealisationPage = ({ params }: PageProps) => {
-  const realisation = getRealisationBySlug(params.slug)
+const RealisationPage = async ({ params }: PageProps) => {
+  const { slug } = await params
+  const realisation = getRealisationBySlug(slug)
   if (!realisation) notFound()
 
   const hasLiveUrl =
@@ -89,7 +93,7 @@ const RealisationPage = ({ params }: PageProps) => {
                   </li>
                   <li>
                     <Link
-                      href="/#realisations"
+                      href="/realisations"
                       className="transition-colors hover:text-brand"
                     >
                       Réalisations
@@ -113,7 +117,8 @@ const RealisationPage = ({ params }: PageProps) => {
               </p>
               {realisation.date && (
                 <p className="mt-4 text-sm text-fg-subtle">
-                  Livré en {formatDate(realisation.date)}
+                  Site de démonstration (entreprise fictive), réalisé en{" "}
+                  {formatDate(realisation.date)}
                 </p>
               )}
             </div>
@@ -178,7 +183,7 @@ const RealisationPage = ({ params }: PageProps) => {
         </article>
       </main>
       <Footer />
-      <FloatingCallButton />
+      <FloatingContactButton />
     </>
   )
 }

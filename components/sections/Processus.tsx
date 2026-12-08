@@ -9,22 +9,21 @@ import { PROCESS_STEPS } from "@/lib/content/process"
 import { Button, Container, Section, SectionHeading } from "../ui"
 
 const Processus = () => (
-  <Section id="processus">
+  <Section id="processus" tone="surface">
     <Container>
       <AnimatedSection className="max-w-3xl">
         <AnimatedItem>
-          <SectionLabel>Processus</SectionLabel>
+          <SectionLabel>Comment ça marche</SectionLabel>
         </AnimatedItem>
         <AnimatedItem variants={fadeUp}>
           <SectionHeading>
-            De la première discussion à la mise en ligne, en 2 semaines en
-            moyenne.
+            Vous voyez d&apos;abord. Vous décidez ensuite.
           </SectionHeading>
         </AnimatedItem>
         <AnimatedItem variants={fadeUp}>
           <p className="mt-6 text-lg text-fg-muted">
-            Souvent moins. Le délai dépend surtout de votre disponibilité pour
-            me transmettre vos infos.
+            D&apos;habitude, on paie un site avant de le voir. Ici, c&apos;est
+            l&apos;inverse : la maquette existe avant la commande.
           </p>
         </AnimatedItem>
       </AnimatedSection>
@@ -38,7 +37,7 @@ const Processus = () => (
             key={processStep.step}
             variants={fadeUp}
             as="article"
-            className="group relative flex h-full flex-col rounded-2xl border border-border bg-surface p-6 transition-colors duration-300 hover:border-brand md:p-8"
+            className="group relative flex h-full flex-col rounded-2xl border border-border bg-bg p-6 transition-colors duration-300 hover:border-brand md:p-8"
           >
             <span
               aria-hidden
@@ -64,11 +63,11 @@ const Processus = () => (
         className="mt-16 flex flex-col items-center gap-4 text-center"
       >
         <p className="text-lg text-fg-muted">
-          Prêt à démarrer ? Je vous envoie un devis clair sous 24h, sans
+          Vous n&apos;avez pas reçu de maquette ? Demandez la vôtre, sans
           engagement.
         </p>
         <AnimatedItem variants={fadeUp}>
-          <Button href="#contact">Demander un devis gratuit →</Button>
+          <Button href="#contact">Demander ma maquette</Button>
         </AnimatedItem>
       </AnimatedSection>
     </Container>

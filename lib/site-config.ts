@@ -4,9 +4,8 @@ export const siteConfig = {
   domain: "nowakowski-web.fr",
   productionUrl: "https://nowakowski-web.fr",
   description:
-    "Création de sites web professionnels pour artisans et PME en Moselle. Conformes RGPD et RGAA. À partir de 1 000€. Livrés sous 2 semaines.",
-  shortDescription:
-    "Création de sites web pour artisans et PME en Moselle.",
+    "Sites web pour artisans en Moselle. La maquette de votre site est prête avant l'achat : 290 € de mise en ligne, puis 29 € par mois, 3 mois d'engagement au plus.",
+  shortDescription: "Sites web pour artisans en Moselle.",
   contact: {
     phoneRaw: "+33652769372",
     phoneDisplay: "06 52 76 93 72",
@@ -15,7 +14,7 @@ export const siteConfig = {
     whatsapp: {
       number: "33652769372",
       message:
-        "Bonjour, je suis intéressé par la création d'un site web pour mon activité.",
+        "Bonjour, je voudrais voir la maquette d'un site pour mon activité.",
     },
   },
   address: {
@@ -53,9 +52,6 @@ export const siteConfig = {
 
 export const getEmail = (): string =>
   siteConfig.contact.emailParts.join("")
-
-export const getTelHref = (): string =>
-  `tel:${siteConfig.contact.phoneRaw}`
 
 export const getWhatsAppHref = (
   customMessage?: string,

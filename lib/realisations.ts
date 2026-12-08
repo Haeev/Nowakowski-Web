@@ -65,5 +65,6 @@ export const getRealisationBySlug = (slug: string): Realisation | null => {
   const filename = `${slug}.mdx`
   const fullPath = path.join(REALISATIONS_DIR, filename)
   if (!fs.existsSync(fullPath)) return null
-  return readRealisationFile(filename)
+  const realisation = readRealisationFile(filename)
+  return realisation?.published === false ? null : realisation
 }

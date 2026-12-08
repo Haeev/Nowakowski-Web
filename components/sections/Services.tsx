@@ -1,79 +1,60 @@
-import { MessageCircle } from "lucide-react"
 import { AnimatedSection, AnimatedItem, fadeUp, staggerContainer } from "../ui/animations"
 import SectionLabel from "../ui/SectionLabel"
-import { SERVICES } from "@/lib/content/services"
-import { Button, Container, IconBubble, Section, SectionHeading } from "../ui"
+import { OFFER_EXCLUSIONS, OFFER_INCLUSIONS } from "@/lib/content/offer"
+import { Container, IconBubble, Section, SectionHeading } from "../ui"
 
 const Services = () => (
-  <Section id="services" tone="surface">
+  <Section id="services">
     <Container>
       <AnimatedSection className="max-w-3xl">
         <AnimatedItem>
-          <SectionLabel>Services</SectionLabel>
+          <SectionLabel>Ce qui est compris</SectionLabel>
         </AnimatedItem>
         <AnimatedItem variants={fadeUp}>
-          <SectionHeading>
-            Création de site web professionnel, zéro prise de tête.
-          </SectionHeading>
+          <SectionHeading>Tout est dans le prix. Voici la liste.</SectionHeading>
         </AnimatedItem>
       </AnimatedSection>
 
       <AnimatedSection
-        className="mt-12 grid gap-6 grid-cols-1 md:grid-cols-3"
+        as="ul"
+        className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3"
         variants={staggerContainer}
       >
-        {SERVICES.map((service) => (
+        {OFFER_INCLUSIONS.map((inclusion) => (
           <AnimatedItem
-            key={service.title}
-            as="article"
+            key={inclusion.title}
+            as="li"
             variants={fadeUp}
-            className="group h-full rounded-2xl border border-border bg-bg p-8 transition-all duration-300 hover:-translate-y-1 hover:border-brand"
+            className="flex gap-4 rounded-2xl border border-border bg-surface p-5"
           >
-            <IconBubble icon={service.icon} className="mb-6" />
-            <h3 className="font-display text-2xl font-semibold tracking-tight">
-              {service.title}
-            </h3>
-            <p className="mt-4 leading-relaxed text-fg-muted">
-              {service.description}
-            </p>
-            <p className="mt-8 text-sm font-semibold uppercase tracking-wider text-brand">
-              {service.detail}
-            </p>
+            <IconBubble icon={inclusion.icon} size="sm" />
+            <div>
+              <h3 className="font-display text-lg font-semibold leading-snug">
+                {inclusion.title}
+              </h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-fg-muted">
+                {inclusion.description}
+              </p>
+            </div>
           </AnimatedItem>
         ))}
       </AnimatedSection>
 
-      <AnimatedSection className="mt-10" variants={fadeUp}>
-        <article
-          aria-labelledby="tranquillite-heading"
-          className="grid gap-6 rounded-2xl border border-brand/30 bg-brand/[0.06] p-6 md:grid-cols-[auto,1fr] md:gap-8 md:p-10"
-        >
-          <IconBubble
-            icon={MessageCircle}
-            size="lg"
-            className="rounded-2xl bg-brand/15 from-transparent to-transparent"
-          />
-          <div>
-            <h3
-              id="tranquillite-heading"
-              className="font-display text-2xl font-bold tracking-tight md:text-3xl"
-            >
-              Une seule personne pour tout.
-            </h3>
-            <p className="mt-4 text-base leading-relaxed text-fg-muted md:text-lg">
-              Pas d&apos;admin compliqué à apprendre, pas de plugin à mettre à
-              jour, pas de panne à 3h du matin. Vous voulez changer une photo ?
-              Ajouter un service ? Mettre à jour vos horaires ? Vous
-              m&apos;envoyez un WhatsApp. C&apos;est en ligne dans la journée.
-              Vous restez concentré sur votre métier.
-            </p>
-          </div>
-        </article>
-      </AnimatedSection>
-
-      <AnimatedSection variants={fadeUp} className="mt-10 text-center">
-        <div className="inline-block transition-transform duration-200 hover:scale-[1.03] active:scale-[0.97]">
-          <Button href="#tarifs">Voir les tarifs →</Button>
+      <AnimatedSection className="mt-8" variants={fadeUp}>
+        <div className="rounded-2xl border border-border bg-surface p-5 md:p-6">
+          <h3 className="font-display text-lg font-semibold">
+            Ce que l&apos;offre ne comprend pas
+          </h3>
+          <ul className="mt-3 space-y-2 text-sm leading-relaxed text-fg-muted">
+            {OFFER_EXCLUSIONS.map((exclusion) => (
+              <li key={exclusion} className="flex gap-2">
+                <span aria-hidden className="text-brand-red">
+                  ×
+                </span>
+                {exclusion}
+              </li>
+            ))}
+          </ul>
         </div>
       </AnimatedSection>
     </Container>

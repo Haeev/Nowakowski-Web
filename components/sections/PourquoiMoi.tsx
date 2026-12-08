@@ -38,9 +38,9 @@ const PourquoiMoi = () => (
           </AnimatedItem>
           <AnimatedItem variants={fadeUp}>
             <p className="mt-8 max-w-xl text-lg leading-relaxed text-fg-muted">
-              Je ne suis pas une agence : je suis une personne. Vous n&apos;êtes
-              pas un dossier dans un CRM, vous parlez avec moi directement, du
-              premier message à la livraison. Je suis{" "}
+              Je ne suis pas une agence : je suis une personne. Vous parlez
+              avec moi directement, du premier message à la mise en ligne, et
+              après. Je suis{" "}
               {siteConfig.founder.givenName}, basé à{" "}
               {siteConfig.address.locality}.
             </p>
@@ -105,10 +105,10 @@ const PourquoiMoi = () => (
         className="mt-16 flex flex-col items-center gap-4 text-center"
       >
         <p className="text-lg font-semibold">
-          Ça vous parle ? On commence quand vous voulez.
+          Envie de voir à quoi ressemblerait votre site ?
         </p>
         <div className="inline-block transition-transform duration-200 hover:scale-[1.03] active:scale-[0.97]">
-          <Button href="#contact">Demander un devis →</Button>
+          <Button href="#contact">Demander ma maquette</Button>
         </div>
       </AnimatedSection>
     </Container>

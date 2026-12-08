@@ -120,7 +120,7 @@ const Nav = () => {
           <ThemeToggle />
           <div className="transition-transform duration-200 hover:scale-[1.03] active:scale-[0.97]">
             <Button href="/#contact" size="md">
-              Demander un devis
+              Demander ma maquette
             </Button>
           </div>
         </div>
@@ -212,7 +212,7 @@ const Nav = () => {
           </ul>
           <div className="mt-8">
             <Button href="/#contact" size="block" onClick={handleClose}>
-              Demander un devis
+              Demander ma maquette
             </Button>
           </div>
         </aside>

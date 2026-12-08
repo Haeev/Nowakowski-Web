@@ -1,6 +1,7 @@
 import { groq } from "next-sanity"
 import { createClient } from "next-sanity"
 import type { ArticleListItem } from "./queries"
+import { isRedirectedBlogSlug } from "@/lib/content/blog-redirects"
 
 const articleListProjection = `
   _id,
@@ -33,7 +34,8 @@ export const getAllArticlesSafe = async (): Promise<ArticleListItem[]> => {
   })
 
   try {
-    return await client.fetch<ArticleListItem[]>(articlesQuery)
+    const articles = await client.fetch<ArticleListItem[]>(articlesQuery)
+    return articles.filter((article) => !isRedirectedBlogSlug(article.slug))
   } catch {
     return []
   }

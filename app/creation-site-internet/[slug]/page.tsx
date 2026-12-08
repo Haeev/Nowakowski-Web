@@ -3,7 +3,7 @@ import { notFound } from "next/navigation"
 
 import Nav from "@/components/layout/Nav"
 import Footer from "@/components/layout/Footer"
-import FloatingCallButton from "@/components/ui/FloatingCallButton"
+import FloatingContactButton from "@/components/ui/FloatingContactButton"
 import JsonLdScript from "@/components/seo/JsonLdScript"
 import LocalPageHero from "@/components/sections/local/LocalPageHero"
 import LocalIntro from "@/components/sections/local/LocalIntro"
@@ -12,7 +12,7 @@ import LocalPricingTeaser from "@/components/sections/local/LocalPricingTeaser"
 import LocalFaq from "@/components/sections/local/LocalFaq"
 import LocalCityLinks from "@/components/sections/local/LocalCityLinks"
 import LocalContactIntro from "@/components/sections/local/LocalContactIntro"
-import WhyNowakowski from "@/components/sections/WhyNowakowski"
+import Services from "@/components/sections/Services"
 import Processus from "@/components/sections/Processus"
 import Realisations from "@/components/sections/Realisations"
 import Contact from "@/components/sections/Contact"
@@ -26,16 +26,17 @@ import {
 import { buildLocalPageJsonLd, SCHEMA_SITE_URL } from "@/lib/schema"
 
 type PageProps = {
-  params: { slug: string }
+  params: Promise<{ slug: string }>
 }
 
 export const generateStaticParams = () =>
   getAllLocalPageSlugs().map((slug) => ({ slug }))
 
-export const generateMetadata = ({
+export const generateMetadata = async ({
   params,
-}: PageProps): Metadata => {
-  const page = getLocalPageBySlug(params.slug)
+}: PageProps): Promise<Metadata> => {
+  const { slug } = await params
+  const page = getLocalPageBySlug(slug)
   if (!page) {
     return {
       title: "Page introuvable",
@@ -94,11 +95,9 @@ const renderSection = (section: LocalPageSection, page: LocalPage) => {
     case "pricing":
       return <LocalPricingTeaser key="pricing" city={page.city} />
     case "trust":
-      return <WhyNowakowski key="trust" />
+      return <Services key="trust" />
     case "realisations":
-      return page.realisationVille ? (
-        <Realisations key="realisations" ville={page.realisationVille} />
-      ) : null
+      return <Realisations key="realisations" ville={page.realisationVille} />
     case "process":
       return <Processus key="process" />
     case "faq":
@@ -112,13 +111,14 @@ const renderSection = (section: LocalPageSection, page: LocalPage) => {
   }
 }
 
-const LocalPage = ({ params }: PageProps) => {
-  const page = getLocalPageBySlug(params.slug)
+const LocalPage = async ({ params }: PageProps) => {
+  const { slug } = await params
+  const page = getLocalPageBySlug(slug)
   if (!page) notFound()
 
   const contactIntro =
     page.contactIntro ??
-    `Décrivez votre projet à ${page.city}. Je reviens vers vous sous 24h.`
+    `Dites-moi votre métier à ${page.city}. Je prépare votre maquette et je vous réponds par écrit.`
 
   return (
     <>
@@ -136,7 +136,7 @@ const LocalPage = ({ params }: PageProps) => {
         <Contact />
       </main>
       <Footer />
-      <FloatingCallButton />
+      <FloatingContactButton />
     </>
   )
 }

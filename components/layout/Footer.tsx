@@ -1,7 +1,7 @@
 import Link from "next/link"
 import { Linkedin } from "lucide-react"
 import ObfuscatedEmail from "../ui/ObfuscatedEmail"
-import { getTelHref, siteConfig } from "@/lib/site-config"
+import { siteConfig } from "@/lib/site-config"
 import {
   FOOTER_LEGAL_LINKS,
   FOOTER_LOCAL_LINKS,
@@ -48,14 +48,6 @@ const Footer = () => (
           </p>
           <p className="mt-1 text-sm">
             <a
-              href={getTelHref()}
-              className="text-fg transition-colors hover:text-brand"
-            >
-              {siteConfig.contact.phoneDisplay}
-            </a>
-          </p>
-          <p className="mt-1 text-sm">
-            <a
               href={siteConfig.social.linkedin}
               target="_blank"
               rel="noopener noreferrer"
@@ -65,7 +57,7 @@ const Footer = () => (
               LinkedIn
               <span className="sr-only">
                 {" "}
-                — profil de {siteConfig.founder.fullName}, nouvel onglet
+                , profil de {siteConfig.founder.fullName}, nouvel onglet
               </span>
             </a>
           </p>
@@ -92,11 +84,11 @@ const Footer = () => (
           ))}
         </nav>
         <p className="mt-6 text-center text-xs text-fg-subtle">
-          <span aria-hidden>🇫🇷</span> Domaine et emails en France ·
-          Infrastructure européenne · Conforme RGPD &amp; RGAA
+          Nom de domaine à votre nom · Hébergement en Europe · Site
+          exportable
         </p>
         <p className="mt-3 text-center text-xs text-fg-subtle">
-          Création de sites web pour artisans et PME ·{" "}
+          Sites web pour artisans en Moselle ·{" "}
           {FOOTER_LOCAL_LINKS.map((link, index) => (
             <span key={link.href}>
               {index > 0 && " · "}

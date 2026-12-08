@@ -35,7 +35,7 @@ const LocalCityLinks = ({ page }: LocalCityLinksProps) => {
             <SectionHeading>
               {isPillar
                 ? "Création de site internet par ville"
-                : `Votre agence web en Moselle-Est`}
+                : "Votre site web en Moselle-Est"}
             </SectionHeading>
           </AnimatedItem>
           {!isPillar && page.pillarSlug && (

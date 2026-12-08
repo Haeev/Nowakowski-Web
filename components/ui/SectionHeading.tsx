@@ -10,9 +10,9 @@ type SectionHeadingProps = {
 
 const sizeClasses: Record<NonNullable<SectionHeadingProps["size"]>, string> = {
   default:
-    "font-display text-4xl font-bold tracking-tight md:text-5xl lg:text-6xl text-balance",
+    "font-display text-3xl font-bold tracking-tight md:text-4xl lg:text-5xl text-balance",
   large:
-    "font-display text-5xl font-extrabold tracking-tight md:text-6xl lg:text-7xl text-balance",
+    "font-display text-4xl font-bold tracking-tight md:text-5xl lg:text-6xl text-balance",
 }
 
 const SectionHeading = ({

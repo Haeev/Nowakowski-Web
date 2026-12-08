@@ -25,7 +25,7 @@ const RealisationCard = ({ realisation }: RealisationCardProps) => {
   const showScreenshot = Boolean(screenshotUrl) && !imgError
 
   const Preview = (
-    <div className="relative aspect-[3/2] min-h-[280px] overflow-hidden">
+    <div className="relative aspect-[3/2] overflow-hidden">
       {showScreenshot ? (
         <>
           <Image
@@ -54,7 +54,7 @@ const RealisationCard = ({ realisation }: RealisationCardProps) => {
       )}
 
       <div className="absolute inset-0 z-20 flex items-center justify-center gap-2 bg-black/65 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-        <span className="font-medium text-white">Voir l&apos;étude de cas</span>
+        <span className="font-medium text-white">Voir la démonstration</span>
         <ArrowRight className="h-4 w-4 text-white" aria-hidden />
       </div>
     </div>
@@ -65,7 +65,7 @@ const RealisationCard = ({ realisation }: RealisationCardProps) => {
       <Link
         href={`/realisations/${realisation.slug}`}
         className="block rounded-t-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
-        aria-label={`Étude de cas ${realisation.title}`}
+        aria-label={`Démonstration ${realisation.title}`}
       >
         {Preview}
       </Link>

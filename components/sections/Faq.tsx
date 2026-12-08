@@ -15,7 +15,7 @@ const Faq = () => {
   }
 
   return (
-    <Section tone="surface">
+    <Section id="faq" tone="surface">
       <Container>
         <div className="max-w-3xl">
           <SectionLabel accent="red">Questions fréquentes</SectionLabel>
@@ -87,7 +87,7 @@ const Faq = () => {
           <p className="text-lg text-fg-muted">
             Votre question n&apos;est pas dans la liste ?
           </p>
-          <Button href="#contact">Posez-la moi directement →</Button>
+          <Button href="#contact">Posez-la-moi directement</Button>
         </div>
       </Container>
     </Section>
