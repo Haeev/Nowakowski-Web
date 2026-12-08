@@ -7,6 +7,7 @@ import "./globals.css"
 import { getSiteUrl, getSiteUrlObject, isProduction } from "@/lib/env"
 import { getGoogleConsentInitScript } from "@/lib/consent"
 import { siteConfig } from "@/lib/site-config"
+import HideOnOrderPages from "@/components/layout/HideOnOrderPages"
 import PreviewBanner from "@/components/ui/PreviewBanner"
 import { AuditWidget, CookieBanner } from "@/components/layout/ClientWidgets"
 
@@ -149,6 +150,7 @@ const RootLayout = ({ children }: { children: React.ReactNode }) => (
           __html: `(function(){try{var t=localStorage.getItem("${THEME_STORAGE_KEY}");if(t==="light"){document.documentElement.classList.remove("dark")}else{document.documentElement.classList.add("dark")}}catch(e){document.documentElement.classList.add("dark")}})();`,
         }}
       />
+      <HideOnOrderPages>
       {isProduction() && (
         <>
           <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
@@ -182,8 +184,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           />
         </>
       )}
+      </HideOnOrderPages>
     </head>
     <body className="min-h-screen antialiased">
+      <HideOnOrderPages>
       {isProduction() && (
         <noscript>
           <iframe
@@ -194,6 +198,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           />
         </noscript>
       )}
+      </HideOnOrderPages>
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:bg-brand focus:text-white focus:rounded focus:shadow-brand"
@@ -201,11 +206,14 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         Aller au contenu principal
       </a>
       <PreviewBanner />
-      {isProduction() && <CookieBanner />}
+      <HideOnOrderPages>
+        {isProduction() && <CookieBanner />}
+      </HideOnOrderPages>
       <Providers>
         {children}
         <AuditWidget />
       </Providers>
+      <HideOnOrderPages>
       <SpeedInsights />
       {isProduction() && (
         <Script
@@ -215,6 +223,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           strategy="afterInteractive"
         />
       )}
+      </HideOnOrderPages>
     </body>
   </html>
 )

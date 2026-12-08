@@ -77,6 +77,17 @@ export const createCheckoutSession = async ({
     "line_items[1][price_data][unit_amount]": String(OFFER.monthlyPrice * 100),
     "line_items[1][price_data][recurring][interval]": "month",
     "line_items[1][price_data][product_data][name]": `${OFFER.name} : abonnement mensuel`,
+    // Offre réservée aux professionnels : deux champs obligatoires par défaut.
+    "custom_fields[0][key]": "raisonsociale",
+    "custom_fields[0][label][type]": "custom",
+    "custom_fields[0][label][custom]": "Raison sociale",
+    "custom_fields[0][type]": "text",
+    "custom_fields[1][key]": "siret",
+    "custom_fields[1][label][type]": "custom",
+    "custom_fields[1][label][custom]": "SIRET (14 chiffres, sans espace)",
+    "custom_fields[1][type]": "numeric",
+    "custom_fields[1][numeric][minimum_length]": "14",
+    "custom_fields[1][numeric][maximum_length]": "14",
     "custom_text[submit][message]": `Conditions générales de vente (version ${OFFER.termsVersion}) acceptées à l'étape précédente. Engagement de ${OFFER.commitmentMonths} mois au plus.`,
   })
 

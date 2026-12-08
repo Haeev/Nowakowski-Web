@@ -353,7 +353,7 @@ const AboutPage = () => (
             variants={staggerContainer}
           >
             <AnimatedItem variants={fadeUp}>
-              <SectionLabel>On en discute ?</SectionLabel>
+              <SectionLabel>Une question ?</SectionLabel>
             </AnimatedItem>
             <AnimatedItem variants={fadeUp}>
               <h2 className="font-display text-3xl font-bold tracking-tight text-balance md:text-4xl">

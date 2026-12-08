@@ -75,7 +75,7 @@ export const LOCAL_PAGES: LocalPage[] = [
     intro: {
       heading: "Pourquoi un site web pour votre activité à Forbach ?",
       paragraphs: [
-        "Forbach concentre un tissu dense d'artisans du bâtiment, d'électriciens, de plombiers et de commerces de proximité. Quand un habitant cherche un professionnel, il tape souvent « électricien Forbach » ou « plombier près de moi » sur son téléphone. Sans site, vous n'apparaissez tout simplement pas dans ces recherches.",
+        "Forbach concentre un tissu dense d'artisans du bâtiment, d'électriciens, de plombiers et de commerces de proximité. Avant d'appeler un professionnel, un habitant regarde le plus souvent son téléphone : il veut savoir ce que vous faites, où vous intervenez et comment vous joindre. Un site lui donne ces réponses en quelques secondes, avec des informations à jour.",
         "La concurrence locale est réelle, mais beaucoup d'entreprises n'ont toujours pas de présence en ligne digne de ce nom. Un site vitrine clair, rapide et lisible sur téléphone donne à vos clients de quoi vous trouver et vous joindre, là où beaucoup n'ont encore que le bouche-à-oreille ou une page Facebook inactive.",
         "Je conçois des sites adaptés aux artisans et PME de Forbach : pages services lisibles, formulaire de contact, affichage mobile impeccable, titres et informations propres, fiche Google remise au propre. Vous gardez un interlocuteur unique, basé à quelques minutes de chez vous.",
       ],
@@ -154,8 +154,8 @@ export const LOCAL_PAGES: LocalPage[] = [
     intro: {
       heading: "Un site web au service de votre commerce à Sarreguemines",
       paragraphs: [
-        "Sarreguemines, avec son centre historique, ses commerces de rue et son héritage céramique, attire autant les habitants que les visiteurs. Pourtant, beaucoup de commerçants et d'artisans locaux n'ont pas encore de site à la hauteur de leur savoir-faire. Résultat : leurs concurrents en ligne captent une partie de la demande.",
-        "Un site vitrine bien fait permet de présenter vos horaires, vos services, vos réalisations et un moyen de contact direct. C'est particulièrement utile pour les professions libérales, les restaurateurs et les artisans qui veulent être trouvés quand on cherche « près de Sarreguemines ».",
+        "Sarreguemines, avec son centre historique, ses commerces de rue et son héritage céramique, attire autant les habitants que les visiteurs. Pourtant, beaucoup de commerçants et d'artisans locaux n'ont pas encore de site à la hauteur de leur savoir-faire. Leurs clients n'ont donc nulle part où vérifier un horaire, une prestation ou une adresse.",
+        "Un site vitrine bien fait permet de présenter vos horaires, vos services, vos réalisations et un moyen de contact direct. C'est particulièrement utile pour les professions libérales, les restaurateurs et les artisans dont les clients veulent une information fiable avant de se déplacer.",
         "Je crée des sites sobres, rapides et faciles à mettre à jour. Pas de plateforme impersonnelle : vous échangez directement avec moi, et vos modifications passent par un simple message WhatsApp.",
       ],
     },
@@ -203,7 +203,7 @@ export const LOCAL_PAGES: LocalPage[] = [
       {
         question: "Mon site sera-t-il adapté aux mobiles ?",
         answer:
-          "Chaque site est conçu mobile-first. La majorité des recherches locales se font sur smartphone : votre site s'affichera parfaitement sur tous les écrans.",
+          "Oui. Le site est conçu d'abord pour le téléphone, puis adapté aux écrans plus grands. Vous le vérifiez vous-même sur la maquette avant de commander.",
       },
     ],
     blogLinks: [
@@ -217,7 +217,7 @@ export const LOCAL_PAGES: LocalPage[] = [
       },
     ],
     contactIntro:
-      "Vous avez un commerce ou une activité à Sarreguemines ? Parlons de votre projet.",
+      "Vous avez un commerce ou une activité à Sarreguemines ? Dites-moi votre métier, je prépare votre maquette.",
   },
   {
     slug: "stiring-wendel",
@@ -238,7 +238,7 @@ export const LOCAL_PAGES: LocalPage[] = [
     intro: {
       heading: "Pourquoi choisir un créateur de sites local à Stiring-Wendel ?",
       paragraphs: [
-        "Stiring-Wendel, aux portes de Forbach, abrite de nombreuses PME, artisans et commerces qui font vivre le quotidien du bassin frontalier. Quand vous cherchez un prestataire web, avoir quelqu'un à deux pas de chez vous change la donne : réactivité, compréhension du contexte local, possibilité de se voir en personne.",
+        "Stiring-Wendel, aux portes de Forbach, abrite de nombreuses PME, artisans et commerces qui font vivre le quotidien du bassin frontalier. Quand vous cherchez un prestataire web, avoir quelqu'un à deux pas de chez vous change la donne : réactivité et compréhension du contexte local.",
         "C'est ici que je suis installé. Je ne suis pas une agence parisienne déconnectée du terrain mosellan. Je travaille en direct avec chaque client, du premier message à la mise en ligne, sans chef de projet ni sous-traitance.",
         "Un site vitrine bien construit donne à un habitant de Stiring-Wendel ou des communes voisines de quoi vous connaître et vous joindre en quelques secondes : ce que vous faites, où, et comment vous appeler.",
       ],
@@ -292,7 +292,7 @@ export const LOCAL_PAGES: LocalPage[] = [
       },
     ],
     contactIntro:
-      "Basé à Stiring-Wendel, je suis à votre écoute pour votre projet de site.",
+      "Basé à Stiring-Wendel, je prépare la maquette de votre site : dites-moi votre métier.",
   },
   {
     slug: "saint-avold",
@@ -313,7 +313,7 @@ export const LOCAL_PAGES: LocalPage[] = [
     intro: {
       heading: "Votre activité à Saint-Avold mérite une vraie présence en ligne",
       paragraphs: [
-        "Saint-Avold est un pôle économique important du sud mosellan, avec un tissu varié de commerces, d'entreprises de services et d'artisans. Dans ce contexte, ne pas avoir de site internet revient à laisser le champ libre aux concurrents qui, eux, apparaissent quand on tape « plombier Saint-Avold » ou « restaurant Saint-Avold » sur Google.",
+        "Saint-Avold est un pôle économique important du sud mosellan, avec un tissu varié de commerces, d'entreprises de services et d'artisans. Dans ce contexte, un site internet sert d'abord à donner une information claire : ce que vous faites, vos horaires, votre zone et un moyen de vous écrire ou de vous appeler.",
         "Un site vitrine professionnel rassure vos prospects avant même le premier contact : ils voient vos services, vos horaires, éventuellement vos réalisations, et peuvent vous joindre en un clic. C'est particulièrement important pour les entreprises de services, la restauration et les professions libérales.",
         "Je travaille avec des artisans et PME de toute la Moselle, dont Saint-Avold et ses environs. Mon approche est directe : un seul interlocuteur, des délais tenus, un prix affiché, le même pour tous.",
       ],
@@ -358,7 +358,7 @@ export const LOCAL_PAGES: LocalPage[] = [
       {
         question: "Mon site sera-t-il conforme RGPD ?",
         answer:
-          "Oui, chaque site inclut une bannière cookies conforme, une politique de confidentialité et un hébergement en Union européenne. C'est non négociable.",
+          "Le site est hébergé en Union européenne et comporte les mentions légales obligatoires, que vous complétez avec les informations de votre entreprise. Il ne dépose aucun cookie de mesure d'audience par défaut. Si vous ajoutez plus tard un outil qui en dépose, un bandeau de consentement sera nécessaire : c'est sur devis.",
       },
     ],
     blogLinks: [
@@ -368,7 +368,7 @@ export const LOCAL_PAGES: LocalPage[] = [
       },
     ],
     contactIntro:
-      "Un projet de site à Saint-Avold ? Contactez-moi pour en discuter.",
+      "Un projet de site à Saint-Avold ? Dites-moi votre métier, je prépare votre maquette.",
   },
   {
     slug: "metz",
@@ -389,7 +389,7 @@ export const LOCAL_PAGES: LocalPage[] = [
     intro: {
       heading: "Pourquoi un site web pour votre activité à Metz ?",
       paragraphs: [
-        "Metz concentre un bassin économique dense : artisans du bâtiment, professions libérales, commerces et entreprises de services. Quand un habitant cherche un professionnel, il tape « plombier Metz » ou « électricien Metz » sur son téléphone. Sans site, vous n'apparaissez pas dans ces recherches.",
+        "Metz concentre un bassin économique dense : artisans du bâtiment, professions libérales, commerces et entreprises de services. Avant de choisir un professionnel, un habitant regarde son téléphone : ce que vous faites, où vous intervenez, comment vous joindre. Un site lui donne ces réponses, avec des informations à jour.",
         "La concurrence en ligne est réelle à Metz, mais beaucoup d'entreprises locales n'ont toujours pas de vitrine web à la hauteur de leur savoir-faire. Un site clair, rapide et lisible sur téléphone montre votre travail à ceux qui vous cherchent, là où d'autres n'ont que le bouche-à-oreille.",
         "Je conçois des sites vitrines pour les artisans et PME de Metz et de la métropole : pages services lisibles, formulaire de contact, affichage mobile impeccable. Un interlocuteur unique, basé en Moselle-Est, à une courte distance de Metz.",
       ],
@@ -508,7 +508,7 @@ export const LOCAL_PAGES: LocalPage[] = [
       {
         question: "Pourquoi choisir un indépendant local plutôt qu'une plateforme en ligne ?",
         answer:
-          "Avec une plateforme, vous êtes un numéro. Avec moi, vous avez un interlocuteur unique qui connaît le contexte mosellan, parle votre langue et répond en personne. Pas de chatbot, pas de ticket support.",
+          "Avec une plateforme, vous êtes un numéro. Avec moi, vous avez un interlocuteur unique qui connaît le contexte mosellan, parle votre langue et vous répond lui-même, par écrit. Pas de chatbot, pas de ticket support.",
       },
       {
         question: "Proposez-vous le référencement local (SEO) ?",

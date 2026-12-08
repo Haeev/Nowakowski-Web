@@ -116,6 +116,12 @@ const nextConfig = {
         source: "/:path*",
         headers: securityHeaders,
       },
+      {
+        // L'adresse de commande porte le jeton ?ref : elle n'est transmise à
+        // aucune page suivante (CGV, Stripe), donc à aucun outil de mesure.
+        source: "/commander/:path*",
+        headers: [{ key: "Referrer-Policy", value: "no-referrer" }],
+      },
     ]
   },
 }

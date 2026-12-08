@@ -144,7 +144,7 @@ const CommanderPage = async ({ searchParams }: CommanderPageProps) => {
             </ul>
           </section>
 
-          {orderRef ? (
+          {orderRef && stripe.ok ? (
             <form
               method="post"
               action="/api/checkout"
@@ -188,15 +188,19 @@ const CommanderPage = async ({ searchParams }: CommanderPageProps) => {
           ) : (
             <section className="mt-8 rounded-3xl border border-border bg-surface p-6 md:p-8">
               <h2 className="font-display text-xl font-bold tracking-tight">
-                Cette page s&apos;ouvre depuis votre maquette
+                {orderRef
+                  ? "Le paiement en ligne est momentanément indisponible"
+                  : "Cette page s'ouvre depuis votre maquette"}
               </h2>
               <p className="mt-3 leading-relaxed text-fg-muted">
-                La commande se fait à partir du bouton Commander de la maquette
-                que je vous ai envoyée. Vous n&apos;avez pas encore de maquette,
-                ou le lien ne fonctionne pas ? Écrivez-moi.
+                {orderRef
+                  ? "Votre lien de commande est bon, mais le paiement ne peut pas s'ouvrir pour l'instant. Écrivez-moi, je vous réponds par écrit sous 48 heures ouvrées."
+                  : "La commande se fait à partir du bouton Commander de la maquette que je vous ai envoyée. Vous n'avez pas encore de maquette, ou le lien ne fonctionne pas ? Écrivez-moi."}
               </p>
               <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-                <Button href="/#contact">Demander ma maquette</Button>
+                <Button href="/#contact">
+                  {orderRef ? "M'écrire" : "Demander ma maquette"}
+                </Button>
                 <WhatsAppButton variant="outline" size="lg" />
               </div>
             </section>
